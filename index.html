@@ -8,14 +8,14 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg: #0a0a0f;
-      --surface: #12121a;
-      --border: #1e1e2e;
-      --text: #e2e2f0;
-      --muted: #8888aa;
-      --accent1: #7c3aed;
-      --accent2: #06b6d4;
-      --accent3: #f472b6;
+      --bg: #faf6f0;
+      --surface: #fff9f3;
+      --border: #e4d9cc;
+      --text: #3a2e22;
+      --muted: #8a7666;
+      --accent1: #8c6a4a;
+      --accent2: #5d8f6e;
+      --accent3: #c97b4b;
       --grad: linear-gradient(135deg, var(--accent1), var(--accent2));
     }
 
@@ -43,7 +43,7 @@
       align-items: center;
       justify-content: space-between;
       padding: 1rem 2.5rem;
-      background: rgba(10,10,15,0.75);
+      background: rgba(250,246,240,0.85);
       backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
     }
@@ -103,15 +103,15 @@
       color: #fff;
     }
 
-    /* ── Noise overlay ── */
+    /* ── Subtle paper grain overlay ── */
     body::before {
       content: '';
       position: fixed;
       inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
       pointer-events: none;
       z-index: 0;
-      opacity: 0.5;
+      opacity: 0.6;
     }
 
     section { position: relative; z-index: 1; }
@@ -134,7 +134,7 @@
       position: absolute;
       width: 800px; height: 800px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(124,58,237,0.18) 0%, rgba(6,182,212,0.1) 50%, transparent 70%);
+      background: radial-gradient(circle, rgba(140,106,74,0.12) 0%, rgba(93,143,110,0.08) 50%, transparent 70%);
       top: 50%; left: 50%;
       transform: translate(-50%, -50%);
       animation: pulse 8s ease-in-out infinite;
@@ -156,20 +156,20 @@
     }
     .orb-1 {
       width: 350px; height: 350px;
-      background: rgba(124,58,237,0.2);
+      background: rgba(140,106,74,0.15);
       top: 10%; left: -5%;
       animation-duration: 20s;
     }
     .orb-2 {
       width: 280px; height: 280px;
-      background: rgba(6,182,212,0.18);
+      background: rgba(93,143,110,0.13);
       bottom: 5%; right: -3%;
       animation-duration: 25s;
       animation-delay: -8s;
     }
     .orb-3 {
       width: 200px; height: 200px;
-      background: rgba(244,114,182,0.15);
+      background: rgba(201,123,75,0.12);
       top: 60%; left: 20%;
       animation-duration: 18s;
       animation-delay: -4s;
@@ -185,11 +185,11 @@
     .hero-badge {
       display: inline-block;
       padding: 0.35rem 1rem;
-      background: rgba(124,58,237,0.15);
-      border: 1px solid rgba(124,58,237,0.4);
+      background: rgba(140,106,74,0.12);
+      border: 1px solid rgba(140,106,74,0.35);
       border-radius: 999px;
       font-size: 0.8rem;
-      color: #a78bfa;
+      color: #8c6a4a;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       margin-bottom: 1.8rem;
@@ -201,7 +201,7 @@
       font-weight: 800;
       line-height: 1.05;
       letter-spacing: -0.03em;
-      background: linear-gradient(135deg, #fff 30%, #a78bfa 60%, var(--accent2) 100%);
+      background: linear-gradient(135deg, #5d3a1a 20%, #8c6a4a 55%, #5d8f6e 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -268,16 +268,16 @@
       background: var(--grad);
       color: #fff;
       border: none;
-      box-shadow: 0 0 24px rgba(124,58,237,0.35);
+      box-shadow: 0 4px 20px rgba(140,106,74,0.25);
     }
-    .btn-primary:hover { box-shadow: 0 0 36px rgba(124,58,237,0.55); }
+    .btn-primary:hover { box-shadow: 0 6px 28px rgba(140,106,74,0.38); }
 
     .btn-outline {
       background: transparent;
       color: var(--text);
       border: 1px solid var(--border);
     }
-    .btn-outline:hover { border-color: var(--accent1); color: #a78bfa; }
+    .btn-outline:hover { border-color: var(--accent1); color: var(--accent1); }
 
     /* Scroll indicator */
     .scroll-hint {
@@ -379,16 +379,16 @@
 
     .skill-tag {
       padding: 0.35rem 0.9rem;
-      background: rgba(124,58,237,0.12);
-      border: 1px solid rgba(124,58,237,0.25);
+      background: rgba(140,106,74,0.1);
+      border: 1px solid rgba(140,106,74,0.28);
       border-radius: 6px;
       font-size: 0.82rem;
-      color: #c4b5fd;
+      color: #7a5535;
       transition: background 0.2s, border-color 0.2s;
     }
     .skill-tag:hover {
-      background: rgba(124,58,237,0.22);
-      border-color: rgba(124,58,237,0.5);
+      background: rgba(140,106,74,0.2);
+      border-color: rgba(140,106,74,0.5);
     }
 
     .about-visual {
@@ -440,7 +440,7 @@
       transition: opacity 0.3s;
       z-index: 0;
     }
-    .project-card:hover { transform: translateY(-6px); border-color: var(--accent1); box-shadow: 0 16px 48px rgba(124,58,237,0.2); }
+    .project-card:hover { transform: translateY(-6px); border-color: var(--accent1); box-shadow: 0 16px 48px rgba(140,106,74,0.15); }
     .project-card:hover::before { opacity: 0.04; }
     .project-card > * { position: relative; z-index: 1; }
 
@@ -496,8 +496,8 @@
     }
     .project-tag {
       padding: 0.2rem 0.65rem;
-      background: rgba(6,182,212,0.1);
-      border: 1px solid rgba(6,182,212,0.2);
+      background: rgba(93,143,110,0.1);
+      border: 1px solid rgba(93,143,110,0.25);
       border-radius: 4px;
       font-size: 0.75rem;
       color: var(--accent2);
@@ -548,7 +548,7 @@
     .contact-card:hover {
       transform: translateY(-3px);
       border-color: var(--accent1);
-      box-shadow: 0 8px 32px rgba(124,58,237,0.18);
+      box-shadow: 0 8px 32px rgba(140,106,74,0.15);
     }
     .contact-card .icon {
       font-size: 1.2rem;
@@ -648,14 +648,14 @@
             <svg width="140" height="140" viewBox="0 0 120 120">
               <defs>
                 <linearGradient id="avatarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#7c3aed"/>
-                  <stop offset="100%" stop-color="#f472b6"/>
+                  <stop offset="0%" stop-color="#8c6a4a"/>
+                  <stop offset="100%" stop-color="#5d8f6e"/>
                 </linearGradient>
               </defs>
-              <rect x="4" y="4" width="112" height="112" rx="28" fill="#0a0a0f"/>
+              <rect x="4" y="4" width="112" height="112" rx="28" fill="#f5ede2"/>
               <rect x="4" y="4" width="112" height="112" rx="28" fill="none" stroke="url(#avatarGrad)" stroke-width="2.5"/>
-              <text x="60" y="50" text-anchor="middle" font-size="13" fill="#8888aa" font-family="system-ui" letter-spacing="3">ZHANG</text>
-              <text x="60" y="80" text-anchor="middle" font-size="30" font-weight="700" fill="white" font-family="system-ui">朴</text>
+              <text x="60" y="50" text-anchor="middle" font-size="13" fill="#9a8072" font-family="system-ui" letter-spacing="3">ZHANG</text>
+              <text x="60" y="80" text-anchor="middle" font-size="30" font-weight="700" fill="#5d3a1a" font-family="system-ui">朴</text>
             </svg>
           </div>
         </div>
@@ -676,7 +676,7 @@
       <!-- Card 1 -->
       <div class="project-card reveal" style="transition-delay:0.05s">
         <div class="project-top">
-          <div class="project-icon" style="background:rgba(124,58,237,0.15)">🧠</div>
+          <div class="project-icon" style="background:rgba(140,106,74,0.12)">🧠</div>
           <div class="project-links">
             <a href="https://github.com/nosananolife-y/my-portfolio/tree/main/quiz" target="_blank" title="GitHub">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.38.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02 0 2.04.14 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
@@ -702,7 +702,7 @@
       <!-- Card 2 -->
       <div class="project-card reveal" style="transition-delay:0.12s">
         <div class="project-top">
-          <div class="project-icon" style="background:rgba(6,182,212,0.15)">🔐</div>
+          <div class="project-icon" style="background:rgba(93,143,110,0.13)">🔐</div>
           <div class="project-links">
             <a href="https://github.com/nosananolife-y/my-portfolio/tree/main/password-checker" title="GitHub" target="_blank">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.38.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02 0 2.04.14 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
@@ -727,7 +727,7 @@
       <!-- Card 3 -->
       <div class="project-card reveal" style="transition-delay:0.19s">
         <div class="project-top">
-          <div class="project-icon" style="background:rgba(244,114,182,0.15)">📅</div>
+          <div class="project-icon" style="background:rgba(201,123,75,0.13)">📅</div>
           <div class="project-links">
             <a href="https://github.com/nosananolife-y/my-portfolio/tree/main/study-planner" target="_blank" title="GitHub">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.38.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02 0 2.04.14 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
