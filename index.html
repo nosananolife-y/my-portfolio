@@ -17,6 +17,8 @@ a{color:#2F4A3A}a:hover{color:#A4566A}
 .packet:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 18px 30px rgba(47,74,58,.18)}
 .btn{transition:background .2s ease, transform .2s ease}
 .btn:hover{transform:translateY(-2px)}
+#langBtn{font-family:inherit;font-size:14px;font-weight:700;padding:8px 16px;min-height:36px;border-radius:999px;border:1.5px solid #2F4A3A;background:transparent;color:#2F4A3A;cursor:pointer;letter-spacing:.08em;transition:background .2s,color .2s}
+#langBtn:hover{background:#2F4A3A;color:#FFFDF7}
 </style>
 </head>
 <body>
@@ -30,23 +32,24 @@ a{color:#2F4A3A}a:hover{color:#A4566A}
 <!-- nav -->
 <nav style="max-width: 1200px; margin: 0 auto; padding: 20px 32px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
 <a href="#top" style="font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 700; text-decoration: none; color: #2F4A3A">Pu Zhang<span style="color: #A4566A">·</span>张朴</a>
-<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center; font-size: 15px">
-<a href="#gardener" style="text-decoration: none">The Gardener</a>
-<a href="#beds" style="text-decoration: none">Flower Walk</a>
-<a href="#greenhouse" style="text-decoration: none">Palm House</a>
-<a href="#shed" style="text-decoration: none">Potting Shed</a>
-<a href="#gate" style="text-decoration: none">Garden Gate</a>
-<button type="button" class="btn" data-cv-toggle aria-controls="cv" aria-expanded="false" style="font-family: inherit; font-size: 15px; font-weight: 700; padding: 12px 20px; min-height: 44px; border-radius: 999px; border: 2px solid #2F4A3A; background: transparent; color: #2F4A3A; cursor: pointer" id="cvNavBtn">My CV</button>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center; font-size: 15px">
+<a href="#gardener" style="text-decoration: none" data-i18n="nav-gardener">The Gardener</a>
+<a href="#beds" style="text-decoration: none" data-i18n="nav-beds">Flower Walk</a>
+<a href="#greenhouse" style="text-decoration: none" data-i18n="nav-greenhouse">Palm House</a>
+<a href="#shed" style="text-decoration: none" data-i18n="nav-shed">Potting Shed</a>
+<a href="#gate" style="text-decoration: none" data-i18n="nav-gate">Garden Gate</a>
+<button type="button" id="langBtn" aria-label="Switch language">中</button>
+<button type="button" class="btn" data-cv-toggle aria-controls="cv" aria-expanded="false" style="font-family: inherit; font-size: 15px; font-weight: 700; padding: 12px 20px; min-height: 44px; border-radius: 999px; border: 2px solid #2F4A3A; background: transparent; color: #2F4A3A; cursor: pointer" id="cvNavBtn" data-i18n="cv-open">My CV</button>
 </div>
 </nav>
 
 <!-- quick CV panel -->
 <section aria-label="Quick CV" id="cv" hidden style="max-width: 1200px; margin: 0 auto 8px; padding: 0 32px; box-sizing: border-box">
 <div style="background: #FFFDF7; border: 2px solid #2F4A3A; border-radius: 18px; padding: 28px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; box-shadow: 6px 6px 0 #C9D6C1">
-<div><div style="font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #6B7C6F; font-weight: 700">Education</div><p style="margin: 8px 0 0; line-height: 1.5"><b>BSc (Hons) Computer Science</b><br>University of Kent · 2024–2027 (expected)<br>Fundamentals of AI 86 · Functional Programming 84</p></div>
-<div><div style="font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #6B7C6F; font-weight: 700">Experience</div><p style="margin: 8px 0 0; line-height: 1.5"><b>AI Product Intern, Lenovo</b> · Jun–Aug 2026<br>Audited 1,273 AI-classified conversations; re-tested ~200 historical IT support image cases<br><b>IEEE EIECS 2023</b> · 4th author</p></div>
-<div><div style="font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #6B7C6F; font-weight: 700">Skills</div><p style="margin: 8px 0 0; line-height: 1.5">Java · Python · JavaScript · SQL<br>JUnit · PostgreSQL · Git · Figma<br>DeepSeek API · Claude API</p></div>
-<div style="display: flex; flex-direction: column; gap: 10px; justify-content: center"><a href="mailto:zhangpu171@gmail.com" class="btn" style="text-align: center; background: #2F4A3A; color: #FFFDF7; text-decoration: none; font-weight: 700; padding: 12px; border-radius: 999px">Email me</a><a href="https://github.com/nosananolife-y" target="_blank" rel="noopener" class="btn" style="text-align: center; border: 2px solid #2F4A3A; text-decoration: none; font-weight: 700; padding: 10px; border-radius: 999px">GitHub</a><a href="cv.pdf" target="_blank" rel="noopener" class="btn" style="text-align: center; text-decoration: underline; font-weight: 700; padding: 6px">Download CV (PDF)</a></div>
+<div><div style="font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #6B7C6F; font-weight: 700" data-i18n="cv-edu-label">Education</div><p style="margin: 8px 0 0; line-height: 1.5" data-i18n="cv-edu-body"><b>BSc (Hons) Computer Science</b><br>University of Kent · 2024–2027 (expected)<br>Fundamentals of AI 86 · Functional Programming 84</p></div>
+<div><div style="font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #6B7C6F; font-weight: 700" data-i18n="cv-exp-label">Experience</div><p style="margin: 8px 0 0; line-height: 1.5" data-i18n="cv-exp-body"><b>AI Product Intern, Lenovo</b> · Jun–Aug 2026<br>Audited 1,273 AI-classified conversations; re-tested ~200 historical IT support image cases<br><b>IEEE EIECS 2023</b> · 4th author</p></div>
+<div><div style="font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #6B7C6F; font-weight: 700" data-i18n="cv-skills-label">Skills</div><p style="margin: 8px 0 0; line-height: 1.5">Java · Python · JavaScript · SQL<br>JUnit · PostgreSQL · Git · Figma<br>DeepSeek API · Claude API</p></div>
+<div style="display: flex; flex-direction: column; gap: 10px; justify-content: center"><a href="mailto:zhangpu171@gmail.com" class="btn" style="text-align: center; background: #2F4A3A; color: #FFFDF7; text-decoration: none; font-weight: 700; padding: 12px; border-radius: 999px" data-i18n="cv-email">Email me</a><a href="https://github.com/nosananolife-y" target="_blank" rel="noopener" class="btn" style="text-align: center; border: 2px solid #2F4A3A; text-decoration: none; font-weight: 700; padding: 10px; border-radius: 999px">GitHub</a><a href="cv.pdf" target="_blank" rel="noopener" class="btn" style="text-align: center; text-decoration: underline; font-weight: 700; padding: 6px" data-i18n="cv-download">Download CV (PDF)</a></div>
 </div>
 </section>
 
@@ -55,15 +58,15 @@ a{color:#2F4A3A}a:hover{color:#A4566A}
 <div style="flex: 1 1 460px; min-width: 0">
 <div style="display: inline-flex; gap: 8px; align-items: center; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: #A4566A">
 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A4566A" stroke-width="2"><path d="M12 21V11"></path><path d="M12 13c-4 0-6-3-6-7 4 0 6 3 6 7z"></path><path d="M12 11c0-4 2-7 7-7 0 4-3 7-7 7z"></path></svg>
-Est. Canterbury, Kent
+<span data-i18n="hero-location">Est. Canterbury, Kent</span>
 </div>
-<h1 style="font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(48px, 7vw, 92px); line-height: .95; margin: 18px 0 20px; color: #2F4A3A">Welcome to<br><i style="color: #A4566A">my garden.</i></h1>
-<p style="font-size: 19px; line-height: 1.6; max-width: 520px; margin: 0 0 32px">I'm <b>Pu Zhang</b>, a final-year Computer Science student at the University of Kent. I grow small, useful things with code — and I'm especially curious about <b>human-centred AI</b>, <b>AI evaluation</b> and <b>HCI</b>.</p>
+<h1 style="font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(48px, 7vw, 92px); line-height: .95; margin: 18px 0 20px; color: #2F4A3A" data-i18n="hero-h1">Welcome to<br><i style="color: #A4566A">my garden.</i></h1>
+<p style="font-size: 19px; line-height: 1.6; max-width: 520px; margin: 0 0 32px" data-i18n="hero-intro">I'm <b>Pu Zhang</b>, a final-year Computer Science student at the University of Kent. I grow small, useful things with code — and I'm especially curious about <b>human-centred AI</b>, <b>AI evaluation</b> and <b>HCI</b>.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 14px">
-<a href="#beds" class="btn" style="background: #2F4A3A; color: #FFFDF7; text-decoration: none; font-weight: 700; padding: 16px 28px; border-radius: 999px">Wander the garden →</a>
-<button type="button" class="btn" data-cv-toggle aria-controls="cv" aria-expanded="false" style="font-family: inherit; font-size: 16px; font-weight: 700; padding: 14px 26px; border-radius: 999px; border: 2px solid #2F4A3A; background: transparent; color: #2F4A3A; cursor: pointer">My CV</button>
+<a href="#beds" class="btn" style="background: #2F4A3A; color: #FFFDF7; text-decoration: none; font-weight: 700; padding: 16px 28px; border-radius: 999px" data-i18n="hero-cta">Wander the garden →</a>
+<button type="button" class="btn" data-cv-toggle aria-controls="cv" aria-expanded="false" style="font-family: inherit; font-size: 16px; font-weight: 700; padding: 14px 26px; border-radius: 999px; border: 2px solid #2F4A3A; background: transparent; color: #2F4A3A; cursor: pointer" data-i18n="cv-open">My CV</button>
 </div>
-<p style="margin: 22px 0 0; font-size: 14px; color: #5E6E62">Open to internships, graduate roles &amp; 2027 MSc entry.</p>
+<p style="margin: 22px 0 0; font-size: 14px; color: #5E6E62" data-i18n="hero-availability">Open to internships, graduate roles &amp; 2027 MSc entry.</p>
 </div>
 <!-- rose arch -->
 <div style="flex: 1 1 380px; min-width: 0; display: flex; justify-content: center">
@@ -86,9 +89,9 @@ Est. Canterbury, Kent
 <section id="gardener" style="background: #E7EDDF; padding: 72px 32px">
 <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px">
 <div style="flex: 1 1 320px; min-width: 0">
-<div style="font-size: 13px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: #A4566A">I · The White Garden</div>
-<h2 style="font-family: 'Cormorant Garamond', serif; font-size: 52px; font-weight: 600; margin: 10px 0 12px; color: #2F4A3A; line-height: 1">Rooted in Kent</h2>
-<p style="margin: 0 0 18px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 19px; color: #5E6E62">After the White Garden at Sissinghurst, Kent: white, green and silver only.</p>
+<div style="font-size: 13px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: #A4566A" data-i18n="edu-tag">I · The White Garden</div>
+<h2 style="font-family: 'Cormorant Garamond', serif; font-size: 52px; font-weight: 600; margin: 10px 0 12px; color: #2F4A3A; line-height: 1" data-i18n="edu-h2">Rooted in Kent</h2>
+<p style="margin: 0 0 18px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 19px; color: #5E6E62" data-i18n="edu-subtitle">After the White Garden at Sissinghurst, Kent: white, green and silver only.</p>
 <svg role="img" aria-label="Line drawing of the Elizabethan tower at Sissinghurst with white flowers" width="220" height="230" viewBox="0 0 220 230">
 <path d="M82 70H138V215H82Z" fill="#C98A6B"></path>
 <path d="M58 40H84V215H58ZM136 40H162V215H136Z" fill="#B9775A"></path>
@@ -105,133 +108,123 @@ Est. Canterbury, Kent
 </svg>
 </div>
 <div style="flex: 2 1 520px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
-<div style="background: #FFFDF7; border-radius: 16px; padding: 24px"><div style="font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 700; color: #2F4A3A">University of Kent</div><p style="margin: 8px 0 0; line-height: 1.55">BSc (Hons) Computer Science, 2024 – Jun 2027 (expected). Year-two highlights: Fundamentals of AI <b>86</b>, Functional Programming <b>84</b>, Web Development <b>77</b>, Software Development <b>77</b>.</p></div>
-<div style="background: #FFFDF7; border-radius: 16px; padding: 24px"><div style="font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 700; color: #2F4A3A">Growing this season</div><p style="margin: 8px 0 0; line-height: 1.55">Machine Learning, Deep Learning, Theory &amp; Practice of Concurrency, Computer Networks, and a five-person Group Project.</p></div>
+<div style="background: #FFFDF7; border-radius: 16px; padding: 24px"><div style="font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 700; color: #2F4A3A" data-i18n="edu-card1-title">University of Kent</div><p style="margin: 8px 0 0; line-height: 1.55" data-i18n="edu-card1-body">BSc (Hons) Computer Science, 2024 – Jun 2027 (expected). Year-two highlights: Fundamentals of AI <b>86</b>, Functional Programming <b>84</b>, Web Development <b>77</b>, Software Development <b>77</b>.</p></div>
+<div style="background: #FFFDF7; border-radius: 16px; padding: 24px"><div style="font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 700; color: #2F4A3A" data-i18n="edu-card2-title">Growing this season</div><p style="margin: 8px 0 0; line-height: 1.55" data-i18n="edu-card2-body">Machine Learning, Deep Learning, Theory &amp; Practice of Concurrency, Computer Networks, and a five-person Group Project.</p></div>
 </div>
 </div>
 </section>
 
 <!-- seed packets -->
 <section id="beds" style="max-width: 1200px; margin: 0 auto; padding: 80px 32px">
-<div style="font-size: 13px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: #A4566A">II · The Flower Walk</div>
-<h2 style="font-family: 'Cormorant Garamond', serif; font-size: 52px; font-weight: 600; margin: 10px 0 8px; color: #2F4A3A; line-height: 1">Things I've grown</h2>
-<p style="margin: 0 0 40px; font-size: 17px; color: #5E6E62">A stroll in the spirit of the Flower Walk in Kensington Gardens. Every project is a seed packet: what it is, what it's made of, and where to see it bloom.</p>
+<div style="font-size: 13px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: #A4566A" data-i18n="proj-tag">II · The Flower Walk</div>
+<h2 style="font-family: 'Cormorant Garamond', serif; font-size: 52px; font-weight: 600; margin: 10px 0 8px; color: #2F4A3A; line-height: 1" data-i18n="proj-h2">Things I've grown</h2>
+<p style="margin: 0 0 40px; font-size: 17px; color: #5E6E62" data-i18n="proj-subtitle">A stroll in the spirit of the Flower Walk in Kensington Gardens. Every project is a seed packet: what it is, what it's made of, and where to see it bloom.</p>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 28px">
+
 <article class="packet" style="background: #FFFDF7; border: 2px solid #2F4A3A; border-radius: 6px 6px 14px 14px; overflow: hidden; display: flex; flex-direction: column">
 <div style="background: #F2C6CF; padding: 18px 20px 14px; border-bottom: 2px dashed #2F4A3A; display: flex; justify-content: space-between; align-items: flex-start">
-<div><div style="font-size: 11px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: #2B3A30">AI · Education</div><div style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 15px; color: #2B3A30; margin-top: 2px">Quizzicus intelligens</div></div>
+<div><div style="font-size: 11px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: #2B3A30" data-i18n="p1-tag">AI · Education</div><div style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 15px; color: #2B3A30; margin-top: 2px">Quizzicus intelligens</div></div>
 <svg aria-hidden="true" width="44" height="44" viewBox="0 0 44 44"><path d="M22 42V22" stroke="#2F4A3A" stroke-width="2.5"></path><path d="M22 32c-6 0-9-4-9-9 6 0 9 4 9 9z" fill="#4F7458"></path><circle cx="22" cy="14" r="9" fill="#D98A9C"></circle><circle cx="22" cy="14" r="3.5" fill="#E8B04B"></circle></svg>
 </div>
 <div style="padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 10px; flex-grow: 1">
-<h3 style="font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 700; margin: 0; color: #2F4A3A; line-height: 1.1">AI Quiz Assistant</h3>
-<p style="margin: 0; line-height: 1.55; font-size: 15px; flex-grow: 1">Paste notes or a topic and it generates questions with worked answers, so revision takes minutes, not hours.</p>
-<div style="font-size: 13px; color: #5E6E62"><b style="color: #2B3A30">Sown with:</b> HTML/CSS, JavaScript, DeepSeek API</div>
+<h3 style="font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 700; margin: 0; color: #2F4A3A; line-height: 1.1" data-i18n="p1-title">AI Quiz Assistant</h3>
+<p style="margin: 0; line-height: 1.55; font-size: 15px; flex-grow: 1" data-i18n="p1-desc">Paste notes or a topic and it generates questions with worked answers, so revision takes minutes, not hours.</p>
+<div style="font-size: 13px; color: #5E6E62"><b style="color: #2B3A30" data-i18n="sown-with">Sown with:</b> HTML/CSS, JavaScript, DeepSeek API</div>
 <div style="display: flex; gap: 16px; font-weight: 700; font-size: 14px">
-<a target="_blank" rel="noopener" href="https://nosananolife-y.github.io/my-portfolio/quiz/index.html">Live demo ↗</a>
-<a target="_blank" rel="noopener" href="https://github.com/nosananolife-y/my-portfolio/tree/main/quiz">Code ↗</a>
-
+<a target="_blank" rel="noopener" href="https://nosananolife-y.github.io/my-portfolio/quiz/index.html" data-i18n="live-demo">Live demo ↗</a>
+<a target="_blank" rel="noopener" href="https://github.com/nosananolife-y/my-portfolio/tree/main/quiz" data-i18n="code-link">Code ↗</a>
 </div>
 </div>
 </article>
 
 <article class="packet" style="background: #FFFDF7; border: 2px solid #2F4A3A; border-radius: 6px 6px 14px 14px; overflow: hidden; display: flex; flex-direction: column">
 <div style="background: #C9D6C1; padding: 18px 20px 14px; border-bottom: 2px dashed #2F4A3A; display: flex; justify-content: space-between; align-items: flex-start">
-<div><div style="font-size: 11px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: #2B3A30">Security · Tool</div><div style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 15px; color: #2B3A30; margin-top: 2px">Clavis fortissima</div></div>
+<div><div style="font-size: 11px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: #2B3A30" data-i18n="p2-tag">Security · Tool</div><div style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 15px; color: #2B3A30; margin-top: 2px">Clavis fortissima</div></div>
 <svg aria-hidden="true" width="44" height="44" viewBox="0 0 44 44"><path d="M22 42V22" stroke="#2F4A3A" stroke-width="2.5"></path><path d="M22 32c-6 0-9-4-9-9 6 0 9 4 9 9z" fill="#4F7458"></path><circle cx="22" cy="14" r="9" fill="#7FA0C8"></circle><circle cx="22" cy="14" r="3.5" fill="#E8B04B"></circle></svg>
 </div>
 <div style="padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 10px; flex-grow: 1">
-<h3 style="font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 700; margin: 0; color: #2F4A3A; line-height: 1.1">Password Strength Checker</h3>
-<p style="margin: 0; line-height: 1.55; font-size: 15px; flex-grow: 1">Live strength scoring with a rule-by-rule checklist, plus a random password generator with custom length and character sets.</p>
-<div style="font-size: 13px; color: #5E6E62"><b style="color: #2B3A30">Sown with:</b> JavaScript, HTML/CSS</div>
+<h3 style="font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 700; margin: 0; color: #2F4A3A; line-height: 1.1" data-i18n="p2-title">Password Strength Checker</h3>
+<p style="margin: 0; line-height: 1.55; font-size: 15px; flex-grow: 1" data-i18n="p2-desc">Live strength scoring with a rule-by-rule checklist, plus a random password generator with custom length and character sets.</p>
+<div style="font-size: 13px; color: #5E6E62"><b style="color: #2B3A30" data-i18n="sown-with">Sown with:</b> JavaScript, HTML/CSS</div>
 <div style="display: flex; gap: 16px; font-weight: 700; font-size: 14px">
-<a target="_blank" rel="noopener" href="https://nosananolife-y.github.io/my-portfolio/password-checker/index.html">Live demo ↗</a>
-<a target="_blank" rel="noopener" href="https://github.com/nosananolife-y/my-portfolio/tree/main/password-checker">Code ↗</a>
-
+<a target="_blank" rel="noopener" href="https://nosananolife-y.github.io/my-portfolio/password-checker/index.html" data-i18n="live-demo">Live demo ↗</a>
+<a target="_blank" rel="noopener" href="https://github.com/nosananolife-y/my-portfolio/tree/main/password-checker" data-i18n="code-link">Code ↗</a>
 </div>
 </div>
 </article>
 
 <article class="packet" style="background: #FFFDF7; border: 2px solid #2F4A3A; border-radius: 6px 6px 14px 14px; overflow: hidden; display: flex; flex-direction: column">
 <div style="background: #F3DDA6; padding: 18px 20px 14px; border-bottom: 2px dashed #2F4A3A; display: flex; justify-content: space-between; align-items: flex-start">
-<div><div style="font-size: 11px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: #2B3A30">Productivity</div><div style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 15px; color: #2B3A30; margin-top: 2px">Allium concentratum</div></div>
+<div><div style="font-size: 11px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: #2B3A30" data-i18n="p3-tag">Productivity</div><div style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 15px; color: #2B3A30; margin-top: 2px">Allium concentratum</div></div>
 <svg aria-hidden="true" width="44" height="44" viewBox="0 0 44 44"><path d="M22 42V22" stroke="#2F4A3A" stroke-width="2.5"></path><path d="M22 32c-6 0-9-4-9-9 6 0 9 4 9 9z" fill="#4F7458"></path><circle cx="22" cy="14" r="9" fill="#B48ACB"></circle><circle cx="22" cy="14" r="3.5" fill="#E8B04B"></circle></svg>
 </div>
 <div style="padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 10px; flex-grow: 1">
-<h3 style="font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 700; margin: 0; color: #2F4A3A; line-height: 1.1">Study Planner</h3>
-<p style="margin: 0; line-height: 1.55; font-size: 15px; flex-grow: 1">Tasks with categories, priorities and progress tracking — and an animated SVG onion focus timer. Data persists locally.</p>
-<div style="font-size: 13px; color: #5E6E62"><b style="color: #2B3A30">Sown with:</b> HTML/CSS, JavaScript, localStorage</div>
+<h3 style="font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 700; margin: 0; color: #2F4A3A; line-height: 1.1" data-i18n="p3-title">Study Planner</h3>
+<p style="margin: 0; line-height: 1.55; font-size: 15px; flex-grow: 1" data-i18n="p3-desc">Tasks with categories, priorities and progress tracking — and an animated SVG onion focus timer. Data persists locally.</p>
+<div style="font-size: 13px; color: #5E6E62"><b style="color: #2B3A30" data-i18n="sown-with">Sown with:</b> HTML/CSS, JavaScript, localStorage</div>
 <div style="display: flex; gap: 16px; font-weight: 700; font-size: 14px">
-<a target="_blank" rel="noopener" href="https://nosananolife-y.github.io/my-portfolio/study-planner/index.html">Live demo ↗</a>
-<a target="_blank" rel="noopener" href="https://github.com/nosananolife-y/my-portfolio/tree/main/study-planner">Code ↗</a>
-
+<a target="_blank" rel="noopener" href="https://nosananolife-y.github.io/my-portfolio/study-planner/index.html" data-i18n="live-demo">Live demo ↗</a>
+<a target="_blank" rel="noopener" href="https://github.com/nosananolife-y/my-portfolio/tree/main/study-planner" data-i18n="code-link">Code ↗</a>
 </div>
 </div>
 </article>
 
 <article class="packet" style="background: #FFFDF7; border: 2px solid #2F4A3A; border-radius: 6px 6px 14px 14px; overflow: hidden; display: flex; flex-direction: column">
 <div style="background: #C9D6C1; padding: 18px 20px 14px; border-bottom: 2px dashed #2F4A3A; display: flex; justify-content: space-between; align-items: flex-start">
-<div><div style="font-size: 11px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: #2B3A30">Team · Backend</div><div style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 15px; color: #2B3A30; margin-top: 2px">Pecunia testata</div></div>
+<div><div style="font-size: 11px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: #2B3A30" data-i18n="p4-tag">Team · Backend</div><div style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 15px; color: #2B3A30; margin-top: 2px">Pecunia testata</div></div>
 <svg aria-hidden="true" width="44" height="44" viewBox="0 0 44 44"><path d="M22 42V22" stroke="#2F4A3A" stroke-width="2.5"></path><path d="M22 32c-6 0-9-4-9-9 6 0 9 4 9 9z" fill="#4F7458"></path><circle cx="22" cy="14" r="9" fill="#D98A9C"></circle><circle cx="22" cy="14" r="3.5" fill="#E8B04B"></circle></svg>
 </div>
 <div style="padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 10px; flex-grow: 1">
-<h3 style="font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 700; margin: 0; color: #2F4A3A; line-height: 1.1">Payment Service Module</h3>
-<p style="margin: 0; line-height: 1.55; font-size: 15px; flex-grow: 1">Four-person COMP5009 project. I built the PaymentService and Payment classes — validation, fee calculation, payment ops — with JUnit 5 tests.</p>
-<div style="font-size: 13px; color: #5E6E62"><b style="color: #2B3A30">Sown with:</b> Java, JUnit 5</div>
+<h3 style="font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 700; margin: 0; color: #2F4A3A; line-height: 1.1" data-i18n="p4-title">Payment Service Module</h3>
+<p style="margin: 0; line-height: 1.55; font-size: 15px; flex-grow: 1" data-i18n="p4-desc">Four-person COMP5009 project. I built the PaymentService and Payment classes — validation, fee calculation, payment ops — with JUnit 5 tests.</p>
+<div style="font-size: 13px; color: #5E6E62"><b style="color: #2B3A30" data-i18n="sown-with">Sown with:</b> Java, JUnit 5</div>
 <div style="display: flex; gap: 16px; font-weight: 700; font-size: 14px">
-
-
-<span style="color: #5E6E62; font-weight: 500">Coursework · code private</span>
+<span style="color: #5E6E62; font-weight: 500" data-i18n="p4-status">Coursework · code private</span>
 </div>
 </div>
 </article>
 
 <article class="packet" style="background: #FFFDF7; border: 2px solid #2F4A3A; border-radius: 6px 6px 14px 14px; overflow: hidden; display: flex; flex-direction: column">
 <div style="background: #F2C6CF; padding: 18px 20px 14px; border-bottom: 2px dashed #2F4A3A; display: flex; justify-content: space-between; align-items: flex-start">
-<div><div style="font-size: 11px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: #2B3A30">Database</div><div style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 15px; color: #2B3A30; margin-top: 2px">Theatrum relationale</div></div>
+<div><div style="font-size: 11px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: #2B3A30" data-i18n="p5-tag">Database</div><div style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 15px; color: #2B3A30; margin-top: 2px">Theatrum relationale</div></div>
 <svg aria-hidden="true" width="44" height="44" viewBox="0 0 44 44"><path d="M22 42V22" stroke="#2F4A3A" stroke-width="2.5"></path><path d="M22 32c-6 0-9-4-9-9 6 0 9 4 9 9z" fill="#4F7458"></path><circle cx="22" cy="14" r="9" fill="#E8B04B"></circle><circle cx="22" cy="14" r="3.5" fill="#E8B04B"></circle></svg>
 </div>
 <div style="padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 10px; flex-grow: 1">
-<h3 style="font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 700; margin: 0; color: #2F4A3A; line-height: 1.1">Drama School Database</h3>
-<p style="margin: 0; line-height: 1.55; font-size: 15px; flex-grow: 1">An 11-table relational schema in PostgreSQL with primary, foreign and domain constraints, plus complex multi-table queries.</p>
-<div style="font-size: 13px; color: #5E6E62"><b style="color: #2B3A30">Sown with:</b> PostgreSQL, SQL</div>
+<h3 style="font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 700; margin: 0; color: #2F4A3A; line-height: 1.1" data-i18n="p5-title">Drama School Database</h3>
+<p style="margin: 0; line-height: 1.55; font-size: 15px; flex-grow: 1" data-i18n="p5-desc">An 11-table relational schema in PostgreSQL with primary, foreign and domain constraints, plus complex multi-table queries.</p>
+<div style="font-size: 13px; color: #5E6E62"><b style="color: #2B3A30" data-i18n="sown-with">Sown with:</b> PostgreSQL, SQL</div>
 <div style="display: flex; gap: 16px; font-weight: 700; font-size: 14px">
-
-<a target="_blank" rel="noopener" href="https://github.com/nosananolife-y/drama-school-db">Code ↗</a>
-
+<a target="_blank" rel="noopener" href="https://github.com/nosananolife-y/drama-school-db" data-i18n="code-link">Code ↗</a>
 </div>
 </div>
 </article>
 
 <article class="packet" style="background: #FFFDF7; border: 2px solid #2F4A3A; border-radius: 6px 6px 14px 14px; overflow: hidden; display: flex; flex-direction: column">
 <div style="background: #F3DDA6; padding: 18px 20px 14px; border-bottom: 2px dashed #2F4A3A; display: flex; justify-content: space-between; align-items: flex-start">
-<div><div style="font-size: 11px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: #2B3A30">HCI · Prototype</div><div style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 15px; color: #2B3A30; margin-top: 2px">Iter commodum</div></div>
+<div><div style="font-size: 11px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: #2B3A30" data-i18n="p6-tag">HCI · Prototype</div><div style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 15px; color: #2B3A30; margin-top: 2px">Iter commodum</div></div>
 <svg aria-hidden="true" width="44" height="44" viewBox="0 0 44 44"><path d="M22 42V22" stroke="#2F4A3A" stroke-width="2.5"></path><path d="M22 32c-6 0-9-4-9-9 6 0 9 4 9 9z" fill="#4F7458"></path><circle cx="22" cy="14" r="9" fill="#7FA0C8"></circle><circle cx="22" cy="14" r="3.5" fill="#E8B04B"></circle></svg>
 </div>
 <div style="padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 10px; flex-grow: 1">
-<h3 style="font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 700; margin: 0; color: #2F4A3A; line-height: 1.1">CozyTrip Booking</h3>
-<p style="margin: 0; line-height: 1.55; font-size: 15px; flex-grow: 1">Five-person HCI project: an interactive hotel-booking prototype in Figma. I designed the ticket-options page and homepage calendar.</p>
-<div style="font-size: 13px; color: #5E6E62"><b style="color: #2B3A30">Sown with:</b> Figma, HCI</div>
+<h3 style="font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 700; margin: 0; color: #2F4A3A; line-height: 1.1" data-i18n="p6-title">CozyTrip Booking</h3>
+<p style="margin: 0; line-height: 1.55; font-size: 15px; flex-grow: 1" data-i18n="p6-desc">Five-person HCI project: an interactive hotel-booking prototype in Figma. I designed the ticket-options page and homepage calendar.</p>
+<div style="font-size: 13px; color: #5E6E62"><b style="color: #2B3A30" data-i18n="sown-with">Sown with:</b> Figma, HCI</div>
 <div style="display: flex; gap: 16px; font-weight: 700; font-size: 14px">
-
-
-<span style="color: #5E6E62; font-weight: 500">Figma prototype</span>
+<span style="color: #5E6E62; font-weight: 500" data-i18n="p6-status">Figma prototype</span>
 </div>
 </div>
 </article>
 
 <article class="packet" style="background: #FFFDF7; border: 2px solid #2F4A3A; border-radius: 6px 6px 14px 14px; overflow: hidden; display: flex; flex-direction: column">
 <div style="background: #E7EDDF; padding: 18px 20px 14px; border-bottom: 2px dashed #2F4A3A; display: flex; justify-content: space-between; align-items: flex-start">
-<div><div style="font-size: 11px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: #2B3A30">Seedling · In progress</div><div style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 15px; color: #2B3A30; margin-top: 2px">Attentio crescens</div></div>
+<div><div style="font-size: 11px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: #2B3A30" data-i18n="p7-tag">Seedling · In progress</div><div style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 15px; color: #2B3A30; margin-top: 2px">Attentio crescens</div></div>
 <svg aria-hidden="true" width="44" height="44" viewBox="0 0 44 44"><path d="M22 42V22" stroke="#2F4A3A" stroke-width="2.5"></path><path d="M22 32c-6 0-9-4-9-9 6 0 9 4 9 9z" fill="#4F7458"></path><circle cx="22" cy="14" r="9" fill="#C9D6C1"></circle><circle cx="22" cy="14" r="3.5" fill="#E8B04B"></circle></svg>
 </div>
 <div style="padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 10px; flex-grow: 1">
 <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 700; margin: 0; color: #2F4A3A; line-height: 1.1">Smart Focus</h3>
-<p style="margin: 0; line-height: 1.55; font-size: 15px; flex-grow: 1">Final-year group project (5 people) that detects and gently interrupts doom-scrolling habits.</p>
-<div style="font-size: 13px; color: #5E6E62"><b style="color: #2B3A30">Sown with:</b> Group project</div>
+<p style="margin: 0; line-height: 1.55; font-size: 15px; flex-grow: 1" data-i18n="p7-desc">Final-year group project (5 people) that detects and gently interrupts doom-scrolling habits.</p>
+<div style="font-size: 13px; color: #5E6E62"><b style="color: #2B3A30" data-i18n="sown-with">Sown with:</b> <span data-i18n="p7-stack">Group project</span></div>
 <div style="display: flex; gap: 16px; font-weight: 700; font-size: 14px">
-
-
-<span style="color: #5E6E62; font-weight: 500">Still sprouting…</span>
+<span style="color: #5E6E62; font-weight: 500" data-i18n="p7-status">Still sprouting…</span>
 </div>
 </div>
 </article>
@@ -244,9 +237,9 @@ Est. Canterbury, Kent
 <div style="max-width: 1200px; margin: 0 auto">
 <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-end; justify-content: space-between; margin-bottom: 40px">
 <div>
-<div style="font-size: 13px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: #F2C6CF">III · The Palm House</div>
-<h2 style="font-family: 'Cormorant Garamond', serif; font-size: 52px; font-weight: 600; margin: 10px 0 10px; line-height: 1">Where I've worked</h2>
-<p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 19px; color: #C9D6C1">After Kew's Victorian glasshouse, where things grow under real conditions.</p>
+<div style="font-size: 13px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: #F2C6CF" data-i18n="exp-tag">III · The Palm House</div>
+<h2 style="font-family: 'Cormorant Garamond', serif; font-size: 52px; font-weight: 600; margin: 10px 0 10px; line-height: 1" data-i18n="exp-h2">Where I've worked</h2>
+<p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 19px; color: #C9D6C1" data-i18n="exp-subtitle">After Kew's Victorian glasshouse, where things grow under real conditions.</p>
 </div>
 <svg role="img" aria-label="Line drawing of the Palm House glasshouse at Kew" width="340" height="150" viewBox="0 0 320 140" fill="none" stroke="#C9D6C1" stroke-width="1.6">
 <path d="M10 132C10 96 36 80 110 80V70C110 56 119 50 130 50V40C130 20 190 20 190 40V50C201 50 210 56 210 70V80C284 80 310 96 310 132Z" fill="rgba(201,214,193,.10)" stroke-width="2.2"></path>
@@ -261,20 +254,20 @@ Est. Canterbury, Kent
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 28px">
 <div style="border: 1.5px solid #8FA98A; border-radius: 16px; padding: 28px">
-<div style="font-size: 14px; color: #C9D6C1">Jun – Aug 2026</div>
-<h3 style="font-family: 'Cormorant Garamond', serif; font-size: 30px; margin: 6px 0 14px; font-weight: 700">AI Product Intern · Lenovo</h3>
+<div style="font-size: 14px; color: #C9D6C1" data-i18n="lenovo-date">Jun – Aug 2026</div>
+<h3 style="font-family: 'Cormorant Garamond', serif; font-size: 30px; margin: 6px 0 14px; font-weight: 700" data-i18n="lenovo-title">AI Product Intern · Lenovo</h3>
 <ul style="margin: 0; padding-left: 20px; line-height: 1.6; display: flex; flex-direction: column; gap: 8px">
-<li>Manually audited <b>1,273</b> AI-classified user conversations against a three-tier rubric, catching cases the auto-evaluator marked as successful though user needs weren't met.</li>
-<li>In a separate task, re-tested around <b>200</b> historical IT support cases involving images on the chatbot's updated image-understanding feature, checking whether each reply addressed the original issue; organised 15 cases in Excel as requested by my mentor.</li>
-<li>Designed an internal deck promoting the chatbot's features to employees.</li>
+<li data-i18n="lenovo-b1">Manually audited <b>1,273</b> AI-classified user conversations against a three-tier rubric, catching cases the auto-evaluator marked as successful though user needs weren't met.</li>
+<li data-i18n="lenovo-b2">In a separate task, re-tested around <b>200</b> historical IT support cases involving images on the chatbot's updated image-understanding feature, checking whether each reply addressed the original issue; organised 15 cases in Excel as requested by my mentor.</li>
+<li data-i18n="lenovo-b3">Designed an internal deck promoting the chatbot's features to employees.</li>
 </ul>
 </div>
 <div style="border: 1.5px solid #8FA98A; border-radius: 16px; padding: 28px">
-<div style="font-size: 14px; color: #C9D6C1">Jul – Sep 2023</div>
-<h3 style="font-family: 'Cormorant Garamond', serif; font-size: 30px; margin: 6px 0 14px; font-weight: 700">Research · IEEE EIECS 2023</h3>
-<p style="margin: 0 0 12px; line-height: 1.6">4th of 4 authors on <i>An Approach to Ensemble Simplified ResNet Models — Using Egyptian Hieroglyphs Data Set</i> (pp. 863–871). Supervised by Prof. Björn Schuller (Imperial College London).</p>
-<p style="margin: 0 0 16px; line-height: 1.6">Collected character images, built result charts and analysed evaluation metrics.</p>
-<a href="https://doi.org/10.1109/EIECS59936.2023.10435471" target="_blank" rel="noopener" style="color: #F2C6CF; font-weight: 700">Read the paper ↗</a>
+<div style="font-size: 14px; color: #C9D6C1" data-i18n="ieee-date">Jul – Sep 2023</div>
+<h3 style="font-family: 'Cormorant Garamond', serif; font-size: 30px; margin: 6px 0 14px; font-weight: 700" data-i18n="ieee-title">Research · IEEE EIECS 2023</h3>
+<p style="margin: 0 0 12px; line-height: 1.6" data-i18n="ieee-p1">4th of 4 authors on <i>An Approach to Ensemble Simplified ResNet Models — Using Egyptian Hieroglyphs Data Set</i> (pp. 863–871). Supervised by Prof. Björn Schuller (Imperial College London).</p>
+<p style="margin: 0 0 16px; line-height: 1.6" data-i18n="ieee-p2">Collected character images, built result charts and analysed evaluation metrics.</p>
+<a href="https://doi.org/10.1109/EIECS59936.2023.10435471" target="_blank" rel="noopener" style="color: #F2C6CF; font-weight: 700" data-i18n="ieee-link">Read the paper ↗</a>
 </div>
 </div>
 </div>
@@ -283,14 +276,14 @@ Est. Canterbury, Kent
 <!-- potting shed -->
 <section id="shed" style="max-width: 1200px; margin: 0 auto; padding: 80px 32px; display: flex; flex-wrap: wrap; gap: 48px">
 <div style="flex: 1 1 320px; min-width: 0">
-<div style="font-size: 13px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: #A4566A">IV · The Potting Shed</div>
-<h2 style="font-family: 'Cormorant Garamond', serif; font-size: 52px; font-weight: 600; margin: 10px 0 0; color: #2F4A3A; line-height: 1">My tools</h2>
+<div style="font-size: 13px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: #A4566A" data-i18n="skills-tag">IV · The Potting Shed</div>
+<h2 style="font-family: 'Cormorant Garamond', serif; font-size: 52px; font-weight: 600; margin: 10px 0 0; color: #2F4A3A; line-height: 1" data-i18n="skills-h2">My tools</h2>
 </div>
 <div style="flex: 2 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
-<div><div style="font-weight: 700; margin-bottom: 10px">Well-worn</div><div style="display: flex; flex-wrap: wrap; gap: 10px">
+<div><div style="font-weight: 700; margin-bottom: 10px" data-i18n="skills-primary">Well-worn</div><div style="display: flex; flex-wrap: wrap; gap: 10px">
 <span style="background: #2F4A3A; color: #FFFDF7; padding: 8px 16px; border-radius: 999px">Java</span><span style="background: #2F4A3A; color: #FFFDF7; padding: 8px 16px; border-radius: 999px">Python</span><span style="background: #2F4A3A; color: #FFFDF7; padding: 8px 16px; border-radius: 999px">JavaScript</span><span style="background: #2F4A3A; color: #FFFDF7; padding: 8px 16px; border-radius: 999px">SQL</span>
 </div></div>
-<div><div style="font-weight: 700; margin-bottom: 10px">Also in the shed</div><div style="display: flex; flex-wrap: wrap; gap: 10px">
+<div><div style="font-weight: 700; margin-bottom: 10px" data-i18n="skills-secondary">Also in the shed</div><div style="display: flex; flex-wrap: wrap; gap: 10px">
 <span style="border: 1.5px solid #2F4A3A; padding: 7px 15px; border-radius: 999px">HTML/CSS</span><span style="border: 1.5px solid #2F4A3A; padding: 7px 15px; border-radius: 999px">Haskell</span><span style="border: 1.5px solid #2F4A3A; padding: 7px 15px; border-radius: 999px">JUnit</span><span style="border: 1.5px solid #2F4A3A; padding: 7px 15px; border-radius: 999px">PostgreSQL</span><span style="border: 1.5px solid #2F4A3A; padding: 7px 15px; border-radius: 999px">Git</span><span style="border: 1.5px solid #2F4A3A; padding: 7px 15px; border-radius: 999px">Figma</span><span style="border: 1.5px solid #2F4A3A; padding: 7px 15px; border-radius: 999px">DeepSeek API</span><span style="border: 1.5px solid #2F4A3A; padding: 7px 15px; border-radius: 999px">Claude API</span>
 </div></div>
 </div>
@@ -300,10 +293,10 @@ Est. Canterbury, Kent
 <footer id="gate" style="background: #3E5E48; color: #F4F0E4; padding: 72px 32px 40px">
 <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-end; justify-content: space-between">
 <div style="flex: 1 1 420px; min-width: 0">
-<div style="font-size: 13px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: #F2C6CF">V · The Elizabeth Gate</div>
-<h2 style="font-family: 'Cormorant Garamond', serif; font-size: 56px; font-weight: 600; margin: 10px 0 12px; line-height: 1">Leave a note at the gate.</h2>
-<p style="margin: 0 0 12px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 19px; color: #C9D6C1">After Kew's Elizabeth Gate, by Decimus Burton, the architect of the Palm House.</p>
-<p style="margin: 0; line-height: 1.6; max-width: 480px">Open to internships, graduate roles and collaboration — or just a hello.</p>
+<div style="font-size: 13px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: #F2C6CF" data-i18n="contact-tag">V · The Elizabeth Gate</div>
+<h2 style="font-family: 'Cormorant Garamond', serif; font-size: 56px; font-weight: 600; margin: 10px 0 12px; line-height: 1" data-i18n="contact-h2">Leave a note at the gate.</h2>
+<p style="margin: 0 0 12px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 19px; color: #C9D6C1" data-i18n="contact-subtitle">After Kew's Elizabeth Gate, by Decimus Burton, the architect of the Palm House.</p>
+<p style="margin: 0; line-height: 1.6; max-width: 480px" data-i18n="contact-body">Open to internships, graduate roles and collaboration — or just a hello.</p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 20px; align-items: flex-end">
 <svg role="img" aria-label="Line drawing of Kew's Elizabeth Gate: wrought-iron gates between stone piers topped with urns" width="300" height="190" viewBox="0 0 300 190">
@@ -325,24 +318,221 @@ Est. Canterbury, Kent
 </div>
 </div>
 <div style="max-width: 1200px; margin: 56px auto 0; padding-top: 20px; border-top: 1px solid #8FA98A; font-size: 14px; color: #C9D6C1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px">
-<span>© 2026 Pu Zhang · No bugs, only wildflowers.</span><span>Built by hand in Canterbury</span>
+<span data-i18n="footer-copy">© 2026 Pu Zhang · No bugs, only wildflowers.</span><span data-i18n="footer-built">Built by hand in Canterbury</span>
 </div>
 </footer>
 </div>
 <script>
 (function () {
+  /* ── translations ── */
+  var t = {
+    en: {
+      'nav-gardener': 'The Gardener',
+      'nav-beds': 'Flower Walk',
+      'nav-greenhouse': 'Palm House',
+      'nav-shed': 'Potting Shed',
+      'nav-gate': 'Garden Gate',
+      'cv-open': 'My CV',
+      'cv-close': 'Close CV ✕',
+      'cv-edu-label': 'Education',
+      'cv-edu-body': '<b>BSc (Hons) Computer Science</b><br>University of Kent · 2024–2027 (expected)<br>Fundamentals of AI 86 · Functional Programming 84',
+      'cv-exp-label': 'Experience',
+      'cv-exp-body': '<b>AI Product Intern, Lenovo</b> · Jun–Aug 2026<br>Audited 1,273 AI-classified conversations; re-tested ~200 historical IT support image cases<br><b>IEEE EIECS 2023</b> · 4th author',
+      'cv-skills-label': 'Skills',
+      'cv-email': 'Email me',
+      'cv-download': 'Download CV (PDF)',
+      'hero-location': 'Est. Canterbury, Kent',
+      'hero-h1': 'Welcome to<br><i style="color:#A4566A">my garden.</i>',
+      'hero-intro': 'I\'m <b>Pu Zhang</b>, a final-year Computer Science student at the University of Kent. I grow small, useful things with code — and I\'m especially curious about <b>human-centred AI</b>, <b>AI evaluation</b> and <b>HCI</b>.',
+      'hero-cta': 'Wander the garden →',
+      'hero-availability': 'Open to internships, graduate roles &amp; 2027 MSc entry.',
+      'edu-tag': 'I · The White Garden',
+      'edu-h2': 'Rooted in Kent',
+      'edu-subtitle': 'After the White Garden at Sissinghurst, Kent: white, green and silver only.',
+      'edu-card1-title': 'University of Kent',
+      'edu-card1-body': 'BSc (Hons) Computer Science, 2024 – Jun 2027 (expected). Year-two highlights: Fundamentals of AI <b>86</b>, Functional Programming <b>84</b>, Web Development <b>77</b>, Software Development <b>77</b>.',
+      'edu-card2-title': 'Growing this season',
+      'edu-card2-body': 'Machine Learning, Deep Learning, Theory &amp; Practice of Concurrency, Computer Networks, and a five-person Group Project.',
+      'proj-tag': 'II · The Flower Walk',
+      'proj-h2': 'Things I\'ve grown',
+      'proj-subtitle': 'A stroll in the spirit of the Flower Walk in Kensington Gardens. Every project is a seed packet: what it is, what it\'s made of, and where to see it bloom.',
+      'sown-with': 'Sown with:',
+      'live-demo': 'Live demo ↗',
+      'code-link': 'Code ↗',
+      'p1-tag': 'AI · Education',
+      'p1-title': 'AI Quiz Assistant',
+      'p1-desc': 'Paste notes or a topic and it generates questions with worked answers, so revision takes minutes, not hours.',
+      'p2-tag': 'Security · Tool',
+      'p2-title': 'Password Strength Checker',
+      'p2-desc': 'Live strength scoring with a rule-by-rule checklist, plus a random password generator with custom length and character sets.',
+      'p3-tag': 'Productivity',
+      'p3-title': 'Study Planner',
+      'p3-desc': 'Tasks with categories, priorities and progress tracking — and an animated SVG onion focus timer. Data persists locally.',
+      'p4-tag': 'Team · Backend',
+      'p4-title': 'Payment Service Module',
+      'p4-desc': 'Four-person COMP5009 project. I built the PaymentService and Payment classes — validation, fee calculation, payment ops — with JUnit 5 tests.',
+      'p4-status': 'Coursework · code private',
+      'p5-tag': 'Database',
+      'p5-title': 'Drama School Database',
+      'p5-desc': 'An 11-table relational schema in PostgreSQL with primary, foreign and domain constraints, plus complex multi-table queries.',
+      'p6-tag': 'HCI · Prototype',
+      'p6-title': 'CozyTrip Booking',
+      'p6-desc': 'Five-person HCI project: an interactive hotel-booking prototype in Figma. I designed the ticket-options page and homepage calendar.',
+      'p6-status': 'Figma prototype',
+      'p7-tag': 'Seedling · In progress',
+      'p7-desc': 'Final-year group project (5 people) that detects and gently interrupts doom-scrolling habits.',
+      'p7-stack': 'Group project',
+      'p7-status': 'Still sprouting…',
+      'exp-tag': 'III · The Palm House',
+      'exp-h2': 'Where I\'ve worked',
+      'exp-subtitle': 'After Kew\'s Victorian glasshouse, where things grow under real conditions.',
+      'lenovo-date': 'Jun – Aug 2026',
+      'lenovo-title': 'AI Product Intern · Lenovo',
+      'lenovo-b1': 'Manually audited <b>1,273</b> AI-classified user conversations against a three-tier rubric, catching cases the auto-evaluator marked as successful though user needs weren\'t met.',
+      'lenovo-b2': 'In a separate task, re-tested around <b>200</b> historical IT support cases involving images on the chatbot\'s updated image-understanding feature, checking whether each reply addressed the original issue; organised 15 cases in Excel as requested by my mentor.',
+      'lenovo-b3': 'Designed an internal deck promoting the chatbot\'s features to employees.',
+      'ieee-date': 'Jul – Sep 2023',
+      'ieee-title': 'Research · IEEE EIECS 2023',
+      'ieee-p1': '4th of 4 authors on <i>An Approach to Ensemble Simplified ResNet Models — Using Egyptian Hieroglyphs Data Set</i> (pp. 863–871). Supervised by Prof. Björn Schuller (Imperial College London).',
+      'ieee-p2': 'Collected character images, built result charts and analysed evaluation metrics.',
+      'ieee-link': 'Read the paper ↗',
+      'skills-tag': 'IV · The Potting Shed',
+      'skills-h2': 'My tools',
+      'skills-primary': 'Well-worn',
+      'skills-secondary': 'Also in the shed',
+      'contact-tag': 'V · The Elizabeth Gate',
+      'contact-h2': 'Leave a note at the gate.',
+      'contact-subtitle': 'After Kew\'s Elizabeth Gate, by Decimus Burton, the architect of the Palm House.',
+      'contact-body': 'Open to internships, graduate roles and collaboration — or just a hello.',
+      'footer-copy': '© 2026 Pu Zhang · No bugs, only wildflowers.',
+      'footer-built': 'Built by hand in Canterbury'
+    },
+    zh: {
+      'nav-gardener': '关于我',
+      'nav-beds': '作品集',
+      'nav-greenhouse': '经历',
+      'nav-shed': '技能',
+      'nav-gate': '联系我',
+      'cv-open': '我的简历',
+      'cv-close': '收起简历 ✕',
+      'cv-edu-label': '教育背景',
+      'cv-edu-body': '<b>计算机科学荣誉理学学士</b><br>英国肯特大学 · 2024–2027（预计毕业）<br>人工智能基础 86 · 函数式编程 84',
+      'cv-exp-label': '工作经历',
+      'cv-exp-body': '<b>AI 产品实习生，联想</b> · 2026 年 6–8 月<br>复核 1,273 条对话；复测约 200 个历史 IT 支持图片案例<br><b>IEEE EIECS 2023</b> · 第四作者',
+      'cv-skills-label': '技能',
+      'cv-email': '发邮件',
+      'cv-download': '下载简历（PDF）',
+      'hero-location': '就读于英国肯特郡坎特伯雷',
+      'hero-h1': '欢迎来到<br><i style="color:#A4566A">我的花园。</i>',
+      'hero-intro': '我是<b>张朴</b>，英国肯特大学计算机科学专业大三学生。我用代码构建实用的东西——尤其对<b>以人为本的 AI</b>、<b>AI 评估</b>和<b>人机交互</b>感兴趣。',
+      'hero-cta': '探索花园 →',
+      'hero-availability': '开放实习、校招及 2027 年硕士申请。',
+      'edu-tag': 'I · 白色花园',
+      'edu-h2': '扎根肯特',
+      'edu-subtitle': '取自肯特郡 Sissinghurst 庄园的白色花园：只有白、绿与银。',
+      'edu-card1-title': '英国肯特大学',
+      'edu-card1-body': '计算机科学荣誉理学学士，2024 年 9 月 – 2027 年 6 月（预计毕业）。二年级亮点：人工智能基础 <b>86</b>、函数式编程 <b>84</b>、Web 开发 <b>77</b>、软件开发 <b>77</b>。',
+      'edu-card2-title': '本学期课程',
+      'edu-card2-body': '机器学习算法、深度学习、并发理论与实践、计算机网络，以及五人团队毕业项目。',
+      'proj-tag': 'II · 花径',
+      'proj-h2': '我的作品',
+      'proj-subtitle': '漫步于肯辛顿花园的花径之间。每个项目都是一粒种子：是什么、用什么做的、在哪里开花。',
+      'sown-with': '用到了：',
+      'live-demo': '在线演示 ↗',
+      'code-link': '代码 ↗',
+      'p1-tag': 'AI · 教育',
+      'p1-title': 'AI 智能题目生成工具',
+      'p1-desc': '粘贴笔记或主题，即可生成带解析的题目，让复习从几小时缩短到几分钟。',
+      'p2-tag': '安全 · 工具',
+      'p2-title': '密码强度检测器',
+      'p2-desc': '逐项规则评分并实时显示强度，另附可自定义长度和字符类型的随机密码生成器。',
+      'p3-tag': '效率',
+      'p3-title': '学习计划工具',
+      'p3-desc': '支持任务分类、优先级设定和进度追踪，附带 SVG 动画番茄钟（洋葱计时器）。数据本地持久化。',
+      'p4-tag': '团队 · 后端',
+      'p4-title': '支付服务模块',
+      'p4-desc': '四人 COMP5009 项目。我负责 PaymentService 和 Payment 类——付款方式校验、费用计算、支付处理，并编写 JUnit 5 测试。',
+      'p4-status': '课程作业 · 仓库不公开',
+      'p5-tag': '数据库',
+      'p5-title': '戏剧学校数据库系统',
+      'p5-desc': '包含 11 张表的 PostgreSQL 数据库，设有主键、外键和域约束，以及多表复杂查询。',
+      'p6-tag': '人机交互 · 原型',
+      'p6-title': 'CozyTrip 酒店预订原型',
+      'p6-desc': '五人 HCI 团队项目：用 Figma 设计的交互式酒店预订原型。我负责 Ticket Options 页面和首页日历组件。',
+      'p6-status': 'Figma 原型',
+      'p7-tag': '幼苗 · 进行中',
+      'p7-desc': '大三五人团队毕业项目，检测并温和干预刷屏（doom-scrolling）行为。',
+      'p7-stack': '团队项目',
+      'p7-status': '还在生长中…',
+      'exp-tag': 'III · 棕榈温室',
+      'exp-h2': '工作与科研',
+      'exp-subtitle': '取自英国皇家植物园的维多利亚温室——真实条件下的成长之所。',
+      'lenovo-date': '2026 年 6 月 – 8 月',
+      'lenovo-title': 'AI 产品实习生 · 联想',
+      'lenovo-b1': '人工复核 <b>1,273</b> 条经 AI 分类的用户对话，依据三级评分标准核对，发现被自动标记为已解决但实际未充分回应用户请求的案例。',
+      'lenovo-b2': '另一项任务中，从涉及图片的历史 ITSM 工单中筛查约 <b>200</b> 个案例，将其提交给更新后的图片理解功能，检查回复是否针对原始问题；按 mentor 要求用 Excel 整理 15 个案例。',
+      'lenovo-b3': '按 mentor 安排制作面向内部员工的产品宣传 PPT。',
+      'ieee-date': '2023 年 7 月 – 9 月',
+      'ieee-title': '科研 · IEEE EIECS 2023',
+      'ieee-p1': '《基于集成简化 ResNet 模型的埃及象形文字识别方法》（第 863–871 页）第四作者（共 4 人）。导师：帝国理工学院 Björn Schuller 教授。',
+      'ieee-p2': '负责收集字符图像样本，整理部分实验结果的图表，分析各项评估指标。',
+      'ieee-link': '阅读论文 ↗',
+      'skills-tag': 'IV · 工具间',
+      'skills-h2': '我的工具',
+      'skills-primary': '主要使用',
+      'skills-secondary': '接触过',
+      'contact-tag': 'V · 伊丽莎白门',
+      'contact-h2': '来园门留言。',
+      'contact-subtitle': '取自英国皇家植物园的伊丽莎白门，由 Decimus Burton（棕榈温室的建筑师）设计。',
+      'contact-body': '欢迎实习、工作和科研合作的邀约——或者只是打个招呼。',
+      'footer-copy': '© 2026 张朴 · 代码无虫，只有野花。',
+      'footer-built': '手工建造于坎特伯雷'
+    }
+  };
+
+  var currentLang = 'en';
+
+  function setLang(lang) {
+    currentLang = lang;
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n');
+      if (t[lang][key] !== undefined) {
+        /* skip CV-open button when CV is open — the CV toggle script owns that text */
+        if (key === 'cv-open' && el.id === 'cvNavBtn' && el.getAttribute('aria-expanded') === 'true') return;
+        el.innerHTML = t[lang][key];
+      }
+    });
+    var langBtn = document.getElementById('langBtn');
+    langBtn.textContent = lang === 'en' ? '中' : 'EN';
+    langBtn.setAttribute('aria-label', lang === 'en' ? '切换为中文' : 'Switch to English');
+    try { localStorage.setItem('portfolio-lang', lang); } catch (e) {}
+  }
+
+  /* ── CV toggle ── */
   var cv = document.getElementById('cv');
   var navBtn = document.getElementById('cvNavBtn');
   var toggles = document.querySelectorAll('[data-cv-toggle]');
   function setOpen(open) {
     cv.hidden = !open;
     toggles.forEach(function (b) { b.setAttribute('aria-expanded', String(open)); });
-    navBtn.textContent = open ? 'Close CV ✕' : 'My CV';
+    navBtn.innerHTML = open ? t[currentLang]['cv-close'] : t[currentLang]['cv-open'];
     navBtn.style.background = open ? '#2F4A3A' : 'transparent';
     navBtn.style.color = open ? '#FFFDF7' : '#2F4A3A';
     if (open) cv.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   toggles.forEach(function (b) { b.addEventListener('click', function () { setOpen(cv.hidden); }); });
+
+  /* ── lang toggle ── */
+  document.getElementById('langBtn').addEventListener('click', function () {
+    setLang(currentLang === 'en' ? 'zh' : 'en');
+  });
+
+  /* restore saved preference */
+  try {
+    var saved = localStorage.getItem('portfolio-lang');
+    if (saved === 'zh') setLang('zh');
+  } catch (e) {}
 })();
 </script>
 </body>
