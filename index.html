@@ -66,17 +66,16 @@
 
     .nav-links {
       display: flex;
-      gap: 1.8rem;
+      gap: 1.5rem;
       list-style: none;
     }
 
     .nav-links a {
       color: var(--muted);
       text-decoration: none;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       letter-spacing: 0.03em;
       transition: color 0.2s;
-      data-en data-zh;
     }
     .nav-links a:hover { color: var(--text); }
 
@@ -103,7 +102,7 @@
       color: #fff;
     }
 
-    /* ── Subtle paper grain overlay ── */
+    /* ── Paper grain overlay ── */
     body::before {
       content: '';
       position: fixed;
@@ -128,7 +127,6 @@
       overflow: hidden;
     }
 
-    /* Animated mesh gradient */
     #hero::after {
       content: '';
       position: absolute;
@@ -146,7 +144,6 @@
       50%       { transform: translate(-50%, -50%) scale(1.15); opacity: 1; }
     }
 
-    /* Floating orbs */
     .orb {
       position: absolute;
       border-radius: 50%;
@@ -154,26 +151,9 @@
       pointer-events: none;
       animation: drift linear infinite;
     }
-    .orb-1 {
-      width: 350px; height: 350px;
-      background: rgba(140,106,74,0.15);
-      top: 10%; left: -5%;
-      animation-duration: 20s;
-    }
-    .orb-2 {
-      width: 280px; height: 280px;
-      background: rgba(93,143,110,0.13);
-      bottom: 5%; right: -3%;
-      animation-duration: 25s;
-      animation-delay: -8s;
-    }
-    .orb-3 {
-      width: 200px; height: 200px;
-      background: rgba(201,123,75,0.12);
-      top: 60%; left: 20%;
-      animation-duration: 18s;
-      animation-delay: -4s;
-    }
+    .orb-1 { width: 350px; height: 350px; background: rgba(140,106,74,0.15); top: 10%; left: -5%; animation-duration: 20s; }
+    .orb-2 { width: 280px; height: 280px; background: rgba(93,143,110,0.13); bottom: 5%; right: -3%; animation-duration: 25s; animation-delay: -8s; }
+    .orb-3 { width: 200px; height: 200px; background: rgba(201,123,75,0.12); top: 60%; left: 20%; animation-duration: 18s; animation-delay: -4s; }
 
     @keyframes drift {
       0%   { transform: translateY(0) rotate(0deg); }
@@ -279,7 +259,6 @@
     }
     .btn-outline:hover { border-color: var(--accent1); color: var(--accent1); }
 
-    /* Scroll indicator */
     .scroll-hint {
       position: absolute;
       bottom: 2rem;
@@ -341,16 +320,9 @@
       margin-bottom: 1rem;
     }
 
-    /* reveal on scroll — js adds .will-animate before observing */
     .reveal { transition: opacity 0.7s ease, transform 0.7s ease; }
-    .reveal.will-animate {
-      opacity: 0;
-      transform: translateY(32px);
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .reveal.will-animate { opacity: 0; transform: translateY(32px); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
 
     /* ── About ── */
     #about { background: var(--surface); }
@@ -370,15 +342,25 @@
       line-height: 1.8;
     }
 
+    .skills-group { margin-top: 1.5rem; }
+    .skills-group + .skills-group { margin-top: 1rem; }
+
+    .skills-group-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+
     .skills-grid {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.6rem;
-      margin-top: 1.5rem;
+      gap: 0.5rem;
     }
 
     .skill-tag {
-      padding: 0.35rem 0.9rem;
+      padding: 0.3rem 0.8rem;
       background: rgba(140,106,74,0.1);
       border: 1px solid rgba(140,106,74,0.28);
       border-radius: 6px;
@@ -391,15 +373,9 @@
       border-color: rgba(140,106,74,0.5);
     }
 
-    .about-visual {
-      display: flex;
-      justify-content: center;
-    }
+    .about-visual { display: flex; justify-content: center; }
 
-    .avatar-frame {
-      position: relative;
-      width: 260px; height: 260px;
-    }
+    .avatar-frame { position: relative; width: 260px; height: 260px; }
     .avatar-inner {
       width: 100%; height: 100%;
       display: flex;
@@ -407,6 +383,135 @@
       justify-content: center;
       user-select: none;
     }
+
+    /* ── Education ── */
+    #education { background: var(--bg); }
+
+    .edu-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.8rem 2rem;
+      margin-top: 2.5rem;
+    }
+
+    .edu-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding-bottom: 1.2rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.4rem;
+    }
+
+    .edu-school { font-size: 1.1rem; font-weight: 700; }
+    .edu-degree { color: var(--muted); font-size: 0.9rem; margin-top: 0.25rem; }
+    .edu-date {
+      font-size: 0.84rem;
+      color: var(--accent2);
+      font-weight: 600;
+      white-space: nowrap;
+      padding-top: 0.2rem;
+    }
+
+    .edu-block { margin-bottom: 1.2rem; }
+    .edu-block:last-child { margin-bottom: 0; }
+
+    .edu-block-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 0.6rem;
+    }
+
+    .edu-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+    .edu-tag {
+      padding: 0.28rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+    }
+    .edu-tag-score {
+      background: rgba(140,106,74,0.1);
+      border: 1px solid rgba(140,106,74,0.25);
+      color: var(--accent1);
+    }
+    .edu-tag-current {
+      background: rgba(93,143,110,0.1);
+      border: 1px solid rgba(93,143,110,0.25);
+      color: var(--accent2);
+    }
+
+    /* ── Experience ── */
+    #experience { background: var(--surface); }
+
+    .exp-list { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1.5rem; }
+
+    .exp-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.8rem 2rem;
+    }
+
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .exp-role { font-size: 1rem; font-weight: 700; }
+    .exp-org { color: var(--muted); font-size: 0.88rem; margin-top: 0.2rem; }
+    .exp-date {
+      font-size: 0.84rem;
+      color: var(--accent2);
+      font-weight: 600;
+      white-space: nowrap;
+      padding-top: 0.15rem;
+    }
+
+    .exp-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+    .exp-bullets li {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.75;
+      padding-left: 1.2rem;
+      position: relative;
+    }
+    .exp-bullets li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--accent1);
+      font-weight: 600;
+    }
+
+    .exp-paper {
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+      background: rgba(140,106,74,0.06);
+      border: 1px solid rgba(140,106,74,0.2);
+      border-radius: 8px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+    .exp-paper a {
+      color: var(--accent1);
+      text-decoration: none;
+    }
+    .exp-paper a:hover { text-decoration: underline; }
 
     /* ── Projects ── */
     #projects { background: var(--bg); }
@@ -426,7 +531,7 @@
       display: flex;
       flex-direction: column;
       gap: 1rem;
-      cursor: pointer;
+      cursor: default;
       transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
       position: relative;
       overflow: hidden;
@@ -441,7 +546,7 @@
       z-index: 0;
     }
     .project-card:hover { transform: translateY(-6px); border-color: var(--accent1); box-shadow: 0 16px 48px rgba(140,106,74,0.15); }
-    .project-card:hover::before { opacity: 0.04; }
+    .project-card:hover::before { opacity: 0.03; }
     .project-card > * { position: relative; z-index: 1; }
 
     .project-top {
@@ -460,10 +565,7 @@
       flex-shrink: 0;
     }
 
-    .project-links {
-      display: flex;
-      gap: 0.5rem;
-    }
+    .project-links { display: flex; gap: 0.5rem; align-items: center; }
     .project-links a {
       width: 32px; height: 32px;
       border-radius: 8px;
@@ -476,17 +578,23 @@
     }
     .project-links a:hover { color: var(--text); border-color: var(--accent1); }
 
-    .project-name {
-      font-size: 1.15rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
+    .badge-wip {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.2rem 0.6rem;
+      background: rgba(201,123,75,0.15);
+      border: 1px solid rgba(201,123,75,0.35);
+      border-radius: 4px;
+      font-size: 0.7rem;
+      color: var(--accent3);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
     }
 
-    .project-desc {
-      color: var(--muted);
-      font-size: 0.92rem;
-      line-height: 1.7;
-    }
+    .project-name { font-size: 1.1rem; font-weight: 700; letter-spacing: -0.01em; }
+
+    .project-desc { color: var(--muted); font-size: 0.92rem; line-height: 1.7; }
 
     .project-tags {
       display: flex;
@@ -504,10 +612,7 @@
     }
 
     /* ── Contact ── */
-    #contact {
-      background: var(--surface);
-      text-align: center;
-    }
+    #contact { background: var(--surface); text-align: center; }
 
     .contact-inner {
       max-width: 640px;
@@ -550,9 +655,7 @@
       border-color: var(--accent1);
       box-shadow: 0 8px 32px rgba(140,106,74,0.15);
     }
-    .contact-card .icon {
-      font-size: 1.2rem;
-    }
+    .contact-card .icon { font-size: 1.2rem; }
 
     /* ── Footer ── */
     footer {
@@ -577,6 +680,8 @@
       .about-grid { grid-template-columns: 1fr; }
       .about-visual { order: -1; }
       .avatar-frame { width: 180px; height: 180px; }
+      .edu-header { flex-direction: column; gap: 0.3rem; }
+      .exp-header { flex-direction: column; gap: 0.3rem; }
     }
   </style>
 </head>
@@ -587,9 +692,11 @@
   <div class="nav-logo" data-zh="张朴" data-en="Zhang Pu">张朴</div>
   <div class="nav-right">
     <ul class="nav-links">
-      <li><a href="#about"    data-zh="关于" data-en="About">关于</a></li>
-      <li><a href="#projects" data-zh="项目" data-en="Projects">项目</a></li>
-      <li><a href="#contact"  data-zh="联系" data-en="Contact">联系</a></li>
+      <li><a href="#about"      data-zh="关于"   data-en="About">关于</a></li>
+      <li><a href="#education"  data-zh="教育"   data-en="Education">教育</a></li>
+      <li><a href="#experience" data-zh="经历"   data-en="Experience">经历</a></li>
+      <li><a href="#projects"   data-zh="项目"   data-en="Projects">项目</a></li>
+      <li><a href="#contact"    data-zh="联系"   data-en="Contact">联系</a></li>
     </ul>
     <div class="lang-toggle">
       <button id="btn-zh" class="active" onclick="setLang('zh')">中文</button>
@@ -629,17 +736,32 @@
     </div>
     <div class="about-grid">
       <div class="about-text reveal" style="transition-delay:0.1s">
-        <p data-zh="目前就读于英国肯特大学计算机科学专业大二，对软件开发与网络安全方向感兴趣，正在寻求2026年暑期实习机会。"
-           data-en="Second-year Computer Science student at the University of Kent, UK. Interested in software development and cybersecurity. Currently looking for summer 2025 internship opportunities.">
-          目前就读于英国肯特大学计算机科学专业大二，对软件开发与网络安全方向感兴趣，正在寻求2026年暑期实习机会。
+        <p data-zh="目前就读于英国肯特大学计算机科学专业大三（Final Year），预计 2027 年 6 月毕业。对以人为本的 AI、AI 系统评估、人机交互及软件开发方向感兴趣。目前正在申请 2027 年入学的硕士项目，同时开放实习和工作机会。"
+           data-en="Final-year Computer Science student at the University of Kent, UK, expected to graduate June 2027. Interested in human-centred AI, AI system evaluation, human-computer interaction, and software development. Currently applying for MSc programmes starting 2027, and open to internship and graduate opportunities.">
+          目前就读于英国肯特大学计算机科学专业大三（Final Year），预计 2027 年 6 月毕业。对以人为本的 AI、AI 系统评估、人机交互及软件开发方向感兴趣。目前正在申请 2027 年入学的硕士项目，同时开放实习和工作机会。
         </p>
-        <div class="skills-grid">
-          <span class="skill-tag">Python</span>
-          <span class="skill-tag">Java</span>
-          <span class="skill-tag">JavaScript</span>
-          <span class="skill-tag">HTML/CSS</span>
-          <span class="skill-tag">SQL</span>
-          <span class="skill-tag">Git</span>
+
+        <div class="skills-group">
+          <div class="skills-group-label" data-zh="主要使用" data-en="Primary">主要使用</div>
+          <div class="skills-grid">
+            <span class="skill-tag">Java</span>
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">JavaScript</span>
+            <span class="skill-tag">SQL</span>
+          </div>
+        </div>
+        <div class="skills-group">
+          <div class="skills-group-label" data-zh="接触过" data-en="Familiar With">接触过</div>
+          <div class="skills-grid">
+            <span class="skill-tag">HTML/CSS</span>
+            <span class="skill-tag">Haskell</span>
+            <span class="skill-tag">JUnit</span>
+            <span class="skill-tag">PostgreSQL</span>
+            <span class="skill-tag">Git</span>
+            <span class="skill-tag">Figma</span>
+            <span class="skill-tag">DeepSeek API</span>
+            <span class="skill-tag">Claude API</span>
+          </div>
         </div>
       </div>
       <div class="about-visual reveal" style="transition-delay:0.2s">
@@ -664,6 +786,113 @@
   </div>
 </section>
 
+<!-- Education -->
+<section id="education">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-tag" data-zh="学历" data-en="Education">学历</div>
+      <h2 class="section-title" data-zh="教育背景" data-en="Education">教育背景</h2>
+    </div>
+
+    <div class="edu-card reveal" style="transition-delay:0.1s">
+      <div class="edu-header">
+        <div>
+          <div class="edu-school">University of Kent</div>
+          <div class="edu-degree" data-zh="计算机科学（荣誉）学士" data-en="BSc (Hons) Computer Science">计算机科学（荣誉）学士</div>
+        </div>
+        <div class="edu-date" data-zh="2024 年 9 月 – 2027 年 6 月（预计）" data-en="Sep 2024 – Jun 2027 (Expected)">2024 年 9 月 – 2027 年 6 月（预计）</div>
+      </div>
+
+      <div class="edu-block">
+        <div class="edu-block-label" data-zh="二年级高分课程" data-en="Stage 2 Highlights">二年级高分课程</div>
+        <div class="edu-tags">
+          <span class="edu-tag edu-tag-score">Fundamentals of AI &nbsp;86</span>
+          <span class="edu-tag edu-tag-score">Functional Programming &nbsp;84</span>
+          <span class="edu-tag edu-tag-score">Web Development &nbsp;77</span>
+          <span class="edu-tag edu-tag-score">Software Development &nbsp;77</span>
+        </div>
+      </div>
+
+      <div class="edu-block">
+        <div class="edu-block-label" data-zh="大三在读课程" data-en="Stage 3 (Current)">大三在读课程</div>
+        <div class="edu-tags">
+          <span class="edu-tag edu-tag-current">Machine Learning Algorithms</span>
+          <span class="edu-tag edu-tag-current">Deep Learning</span>
+          <span class="edu-tag edu-tag-current">Theory and Practice of Concurrency</span>
+          <span class="edu-tag edu-tag-current">Computer Networks</span>
+          <span class="edu-tag edu-tag-current">Group Project</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Experience -->
+<section id="experience">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-tag" data-zh="工作与科研经历" data-en="Experience">工作与科研经历</div>
+      <h2 class="section-title" data-zh="实习 &amp; 研究" data-en="Internship &amp; Research">实习 &amp; 研究</h2>
+    </div>
+
+    <div class="exp-list">
+
+      <!-- Lenovo -->
+      <div class="exp-card reveal" style="transition-delay:0.05s">
+        <div class="exp-header">
+          <div>
+            <div class="exp-role" data-zh="AI 产品实习生" data-en="Product Intern (AI)">AI 产品实习生</div>
+            <div class="exp-org" data-zh="联想" data-en="Lenovo">联想</div>
+          </div>
+          <div class="exp-date" data-zh="2026 年 6–8 月" data-en="Jun – Aug 2026">2026 年 6–8 月</div>
+        </div>
+        <ul class="exp-bullets">
+          <li data-zh="人工审核了 1,273 条 AI 分类的用户对话，依据团队的三级评分标准，识别出自动评估将"用户需求未被充分解决"的对话标记为成功的情况。"
+              data-en="Manually reviewed 1,273 AI-classified user conversations against the team's 3-class rubric, identifying cases where automated evaluation marked a conversation as successful although the user's request had not been adequately addressed.">
+            人工审核了 1,273 条 AI 分类的用户对话，依据团队的三级评分标准，识别出自动评估将"用户需求未被充分解决"的对话标记为成功的情况。
+          </li>
+          <li data-zh="筛查因聊天机器人无法处理图片而升级的 ITSM 工单，对其更新后的图像理解功能重测了 200 个真实案例，逐一判断回答是否解决了原始问题；从中选出 15 个代表性案例向导师汇报。"
+              data-en="Screened ITSM tickets escalated because the chatbot could not handle images, re-tested 200 real cases on its updated image-understanding feature and judged whether each answer resolved the original issue; selected 15 representative cases to report to my mentor.">
+            筛查因聊天机器人无法处理图片而升级的 ITSM 工单，对其更新后的图像理解功能重测了 200 个真实案例，逐一判断回答是否解决了原始问题；从中选出 15 个代表性案例向导师汇报。
+          </li>
+          <li data-zh="设计了一份面向内部员工推广聊天机器人功能的演示文稿。"
+              data-en="Designed a presentation promoting the chatbot's features to internal employees.">
+            设计了一份面向内部员工推广聊天机器人功能的演示文稿。
+          </li>
+        </ul>
+      </div>
+
+      <!-- IEEE Research -->
+      <div class="exp-card reveal" style="transition-delay:0.12s">
+        <div class="exp-header">
+          <div>
+            <div class="exp-role" data-zh="科研参与者" data-en="Research">科研参与者</div>
+            <div class="exp-org">IEEE EIECS 2023</div>
+          </div>
+          <div class="exp-date" data-zh="2023 年 7–9 月" data-en="Jul – Sep 2023">2023 年 7–9 月</div>
+        </div>
+        <ul class="exp-bullets">
+          <li data-zh="第四作者（共 4 人）。负责收集字符图像、整理部分实验结果的图表，并分析各项评估指标。由帝国理工学院 Björn Schuller 教授指导，上海交通大学合办。"
+              data-en="Fourth author (of 4). Collected character images, organised experimental result figures, and analysed evaluation metrics. Supervised by Prof. Björn Schuller (Imperial College London), co-organised with Shanghai Jiao Tong University.">
+            第四作者（共 4 人）。负责收集字符图像、整理部分实验结果的图表，并分析各项评估指标。由帝国理工学院 Björn Schuller 教授指导，上海交通大学合办。
+          </li>
+        </ul>
+        <div class="exp-paper">
+          <span data-zh="论文：An Approach to Ensemble Simplified ResNet Models-Using Egyptian Hieroglyphs Data Set，2023 3rd International Conference on Electronic Information Engineering and Computer Science (EIECS)，第 863–871 页"
+                data-en="Paper: An Approach to Ensemble Simplified ResNet Models-Using Egyptian Hieroglyphs Data Set, 2023 3rd International Conference on Electronic Information Engineering and Computer Science (EIECS), pp. 863–871">
+            论文：An Approach to Ensemble Simplified ResNet Models-Using Egyptian Hieroglyphs Data Set，2023 3rd International Conference on Electronic Information Engineering and Computer Science (EIECS)，第 863–871 页
+          </span>
+          <br>
+          <a href="https://doi.org/10.1109/EIECS59936.2023.10435471" target="_blank" rel="noopener">
+            doi.org/10.1109/EIECS59936.2023.10435471 ↗
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
 <!-- Projects -->
 <section id="projects">
   <div class="section-inner">
@@ -673,7 +902,7 @@
     </div>
     <div class="projects-grid">
 
-      <!-- Card 1 -->
+      <!-- AI Quiz Generator -->
       <div class="project-card reveal" style="transition-delay:0.05s">
         <div class="project-top">
           <div class="project-icon" style="background:rgba(140,106,74,0.12)">🧠</div>
@@ -693,14 +922,14 @@
           输入知识点或笔记，自动生成题目与答案解析，帮助学生高效备考。
         </div>
         <div class="project-tags">
-          <span class="project-tag">Python</span>
-          <span class="project-tag">Flask</span>
+          <span class="project-tag">HTML/CSS</span>
+          <span class="project-tag">JavaScript</span>
           <span class="project-tag">DeepSeek API</span>
         </div>
       </div>
 
-      <!-- Card 2 -->
-      <div class="project-card reveal" style="transition-delay:0.12s">
+      <!-- Password Checker -->
+      <div class="project-card reveal" style="transition-delay:0.1s">
         <div class="project-top">
           <div class="project-icon" style="background:rgba(93,143,110,0.13)">🔐</div>
           <div class="project-links">
@@ -714,9 +943,9 @@
         </div>
         <div class="project-name" data-zh="密码强度检测工具" data-en="Password Strength Checker">密码强度检测工具</div>
         <div class="project-desc"
-             data-zh="实时检测密码强度，分析常见安全漏洞，帮助用户建立更安全的密码习惯。"
-             data-en="Real-time password strength analysis that identifies common security vulnerabilities and helps users build safer password habits.">
-          实时检测密码强度，分析常见安全漏洞，帮助用户建立更安全的密码习惯。
+             data-zh="实时检测密码强度，显示规则通过情况，并附带随机密码生成器（可选字符集与长度）。"
+             data-en="Real-time password strength analysis with rule-based feedback and a configurable random password generator.">
+          实时检测密码强度，显示规则通过情况，并附带随机密码生成器（可选字符集与长度）。
         </div>
         <div class="project-tags">
           <span class="project-tag">JavaScript</span>
@@ -724,8 +953,8 @@
         </div>
       </div>
 
-      <!-- Card 3 -->
-      <div class="project-card reveal" style="transition-delay:0.19s">
+      <!-- Study Planner -->
+      <div class="project-card reveal" style="transition-delay:0.15s">
         <div class="project-top">
           <div class="project-icon" style="background:rgba(201,123,75,0.13)">📅</div>
           <div class="project-links">
@@ -739,14 +968,91 @@
         </div>
         <div class="project-name" data-zh="学习任务管理系统" data-en="Study Planner">学习任务管理系统</div>
         <div class="project-desc"
-             data-zh="管理学习任务、截止日期与优先级，支持完成状态追踪，让备考更有条理。"
-             data-en="Manage study tasks, deadlines, and priorities with completion tracking to keep your revision organised.">
-          管理学习任务、截止日期与优先级，支持完成状态追踪，让备考更有条理。
+             data-zh="管理学习任务、分类与优先级，支持完成状态追踪；附带洋葱专注计时器（SVG 动画），数据本地持久化。"
+             data-en="Task management with categories, priorities and completion tracking, plus an onion-themed focus timer with SVG animation. Data persisted locally.">
+          管理学习任务、分类与优先级，支持完成状态追踪；附带洋葱专注计时器（SVG 动画），数据本地持久化。
         </div>
         <div class="project-tags">
           <span class="project-tag">HTML/CSS</span>
           <span class="project-tag">JavaScript</span>
+          <span class="project-tag">localStorage</span>
+        </div>
+      </div>
+
+      <!-- Payment Service -->
+      <div class="project-card reveal" style="transition-delay:0.2s">
+        <div class="project-top">
+          <div class="project-icon" style="background:rgba(140,106,74,0.12)">💳</div>
+          <div class="project-links"></div>
+        </div>
+        <div class="project-name" data-zh="支付服务模块（团队项目）" data-en="Payment Service (Team Project)">支付服务模块（团队项目）</div>
+        <div class="project-desc"
+             data-zh="大三课程小组项目（COMP5009），四人团队。我负责支付模块：实现 PaymentService 类（支付方式验证、费用计算、支付操作）和 Payment 类，并编写 JUnit 5 单元测试。"
+             data-en="Team project for COMP5009 (four people). I owned the payment module: implemented PaymentService (payment method validation, fee calculation, payment operations) and the Payment class, with JUnit 5 unit tests.">
+          大三课程小组项目（COMP5009），四人团队。我负责支付模块：实现 PaymentService 类（支付方式验证、费用计算、支付操作）和 Payment 类，并编写 JUnit 5 单元测试。
+        </div>
+        <div class="project-tags">
+          <span class="project-tag">Java</span>
+          <span class="project-tag">JUnit 5</span>
+        </div>
+      </div>
+
+      <!-- Drama School Database -->
+      <div class="project-card reveal" style="transition-delay:0.25s">
+        <div class="project-top">
+          <div class="project-icon" style="background:rgba(93,143,110,0.13)">🎭</div>
+          <div class="project-links">
+            <a href="https://github.com/nosananolife-y/drama-school-db" target="_blank" title="GitHub">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.38.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02 0 2.04.14 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="project-name" data-zh="戏剧学院数据库" data-en="Drama School Database">戏剧学院数据库</div>
+        <div class="project-desc"
+             data-zh="使用 PostgreSQL 设计包含 11 张表的关系型数据库，涵盖主键、外键和域约束，并实现多表复杂查询。"
+             data-en="Relational database design in PostgreSQL: 11 tables with primary keys, foreign keys, and domain constraints, plus complex multi-table queries.">
+          使用 PostgreSQL 设计包含 11 张表的关系型数据库，涵盖主键、外键和域约束，并实现多表复杂查询。
+        </div>
+        <div class="project-tags">
+          <span class="project-tag">PostgreSQL</span>
           <span class="project-tag">SQL</span>
+        </div>
+      </div>
+
+      <!-- CozyTrip -->
+      <div class="project-card reveal" style="transition-delay:0.3s">
+        <div class="project-top">
+          <div class="project-icon" style="background:rgba(201,123,75,0.13)">🏨</div>
+          <div class="project-links"></div>
+        </div>
+        <div class="project-name" data-zh="CozyTrip 酒店预订原型" data-en="CozyTrip Hotel Booking Prototype">CozyTrip 酒店预订原型</div>
+        <div class="project-desc"
+             data-zh="COMP3280 HCI 课程中的五人团队项目，使用 Figma 制作酒店预订交互原型。我设计了机票选项页面和首页日历组件。"
+             data-en="Five-person team HCI project (COMP3280). Built a hotel booking interactive prototype in Figma; I designed the Ticket Options page and the homepage calendar component.">
+          COMP3280 HCI 课程中的五人团队项目，使用 Figma 制作酒店预订交互原型。我设计了机票选项页面和首页日历组件。
+        </div>
+        <div class="project-tags">
+          <span class="project-tag">Figma</span>
+          <span class="project-tag">HCI</span>
+        </div>
+      </div>
+
+      <!-- Smart Focus -->
+      <div class="project-card reveal" style="transition-delay:0.35s">
+        <div class="project-top">
+          <div class="project-icon" style="background:rgba(93,143,110,0.13)">📱</div>
+          <div class="project-links">
+            <span class="badge-wip" data-zh="进行中" data-en="In Progress">进行中</span>
+          </div>
+        </div>
+        <div class="project-name" data-zh="Smart Focus（进行中）" data-en="Smart Focus (In Progress)">Smart Focus（进行中）</div>
+        <div class="project-desc"
+             data-zh="大三小组项目（5 人）：检测并干预「刷屏成瘾」行为。"
+             data-en="Final-year group project (5 people): detecting and deterring doomscrolling behaviour.">
+          大三小组项目（5 人）：检测并干预「刷屏成瘾」行为。
+        </div>
+        <div class="project-tags">
+          <span class="project-tag">Group Project</span>
         </div>
       </div>
 
@@ -762,9 +1068,9 @@
       <h2 class="section-title" data-zh="一起构建点什么吧" data-en="Let's Build Something">一起构建点什么吧</h2>
     </div>
     <p class="contact-desc reveal" style="transition-delay:0.1s"
-       data-zh="我目前开放实习和合作机会。无论是项目合作、技术交流还是简单的打招呼，都欢迎联系！"
-       data-en="I'm currently open to internship and collaboration opportunities. Whether it's a project, a tech chat, or just saying hi — feel free to reach out!">
-      我目前开放实习和合作机会。无论是项目合作、技术交流还是简单的打招呼，都欢迎联系！
+       data-zh="我目前开放实习、校招和合作机会。无论是项目合作、技术交流还是简单的打招呼，都欢迎联系！"
+       data-en="I'm currently open to internship, graduate, and collaboration opportunities. Whether it's a project, a tech chat, or just saying hi — feel free to reach out!">
+      我目前开放实习、校招和合作机会。无论是项目合作、技术交流还是简单的打招呼，都欢迎联系！
     </p>
     <div class="contact-links reveal" style="transition-delay:0.2s">
       <a href="https://github.com/nosananolife-y" class="contact-card" target="_blank">
@@ -777,7 +1083,7 @@
         <span class="icon">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
         </span>
-        <span data-zh="3072280158@qq.com" data-en="3072280158@qq.com">3072280158@qq.com</span>
+        <span data-zh="zhangpu171@gmail.com" data-en="zhangpu171@gmail.com">zhangpu171@gmail.com</span>
       </div>
     </div>
   </div>
@@ -793,8 +1099,8 @@
 <script>
   /* ── Typewriter ── */
   const twPhrases = {
-    zh: ['CS Student @ University of Kent', '软件开发 & 网络安全爱好者', 'Seeking 2026 Summer Internship'],
-    en: ['CS Student @ University of Kent', 'Software Dev & Cybersecurity Enthusiast', 'Seeking 2026 Summer Internship'],
+    zh: ['CS Final Year @ University of Kent', '以人为本的 AI · 软件开发', '申请 2027 年入学硕士'],
+    en: ['CS Final Year @ University of Kent', 'Human-Centred AI · Software Dev', 'Applying for MSc 2027'],
   };
   let twLang = 'zh', twIdx = 0, twPos = 0, twDeleting = false, twTimer = null;
   const twEl = document.getElementById('typewriter');
@@ -839,7 +1145,6 @@
     document.querySelectorAll('[data-zh][data-en]').forEach(el => {
       const val = el.dataset[lang];
       if (!val) return;
-      // footer has inner HTML with <span>
       if (el.tagName === 'P' && el.closest('footer')) {
         el.innerHTML = val;
       } else {
@@ -865,12 +1170,10 @@
     document.querySelectorAll('.reveal').forEach(el => {
       const rect = el.getBoundingClientRect();
       if (rect.top < window.innerHeight) {
-        // In viewport or above — always show immediately
         el.classList.remove('will-animate');
         el.classList.add('visible');
         observer.unobserve(el);
       } else if (!el._observed) {
-        // Below fold — hide and let observer animate it in
         el._observed = true;
         el.classList.add('will-animate');
         observer.observe(el);
@@ -879,7 +1182,6 @@
   }
 
   initReveal();
-  // Poll for 2s to catch scroll restoration happening at any point
   let _pollCount = 0;
   const _poll = setInterval(() => {
     initReveal();
@@ -891,7 +1193,6 @@
   window.addEventListener('scroll', () => {
     nav.classList.toggle('scrolled', window.scrollY > 60);
   });
-
 </script>
 </body>
 </html>
