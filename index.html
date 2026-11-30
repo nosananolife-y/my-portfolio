@@ -1,1198 +1,349 @@
-<!DOCTYPE html>
-<html lang="zh">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>张朴 · Zhang Pu</title>
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --bg: #faf6f0;
-      --surface: #fff9f3;
-      --border: #e4d9cc;
-      --text: #3a2e22;
-      --muted: #8a7666;
-      --accent1: #8c6a4a;
-      --accent2: #5d8f6e;
-      --accent3: #c97b4b;
-      --grad: linear-gradient(135deg, var(--accent1), var(--accent2));
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
-
-    /* ── Scrollbar ── */
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: var(--bg); }
-    ::-webkit-scrollbar-thumb { background: var(--accent1); border-radius: 3px; }
-
-    /* ── Nav ── */
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 1rem 2.5rem;
-      background: rgba(250,246,240,0.85);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-logo {
-      font-size: 1.1rem;
-      font-weight: 700;
-      background: var(--grad);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      letter-spacing: 0.02em;
-    }
-
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 2rem;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 1.5rem;
-      list-style: none;
-    }
-
-    .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.88rem;
-      letter-spacing: 0.03em;
-      transition: color 0.2s;
-    }
-    .nav-links a:hover { color: var(--text); }
-
-    /* Lang toggle */
-    .lang-toggle {
-      display: flex;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      overflow: hidden;
-      font-size: 0.8rem;
-    }
-    .lang-toggle button {
-      padding: 0.3rem 0.85rem;
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      cursor: pointer;
-      transition: all 0.25s;
-      font-size: 0.8rem;
-    }
-    .lang-toggle button.active {
-      background: var(--grad);
-      color: #fff;
-    }
-
-    /* ── Paper grain overlay ── */
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.6;
-    }
-
-    section { position: relative; z-index: 1; }
-
-    /* ── Hero ── */
-    #hero {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 6rem 2rem 4rem;
-      overflow: hidden;
-    }
-
-    #hero::after {
-      content: '';
-      position: absolute;
-      width: 800px; height: 800px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(140,106,74,0.12) 0%, rgba(93,143,110,0.08) 50%, transparent 70%);
-      top: 50%; left: 50%;
-      transform: translate(-50%, -50%);
-      animation: pulse 8s ease-in-out infinite;
-      pointer-events: none;
-    }
-
-    @keyframes pulse {
-      0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.7; }
-      50%       { transform: translate(-50%, -50%) scale(1.15); opacity: 1; }
-    }
-
-    .orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(60px);
-      pointer-events: none;
-      animation: drift linear infinite;
-    }
-    .orb-1 { width: 350px; height: 350px; background: rgba(140,106,74,0.15); top: 10%; left: -5%; animation-duration: 20s; }
-    .orb-2 { width: 280px; height: 280px; background: rgba(93,143,110,0.13); bottom: 5%; right: -3%; animation-duration: 25s; animation-delay: -8s; }
-    .orb-3 { width: 200px; height: 200px; background: rgba(201,123,75,0.12); top: 60%; left: 20%; animation-duration: 18s; animation-delay: -4s; }
-
-    @keyframes drift {
-      0%   { transform: translateY(0) rotate(0deg); }
-      33%  { transform: translateY(-30px) rotate(120deg); }
-      66%  { transform: translateY(20px) rotate(240deg); }
-      100% { transform: translateY(0) rotate(360deg); }
-    }
-
-    .hero-badge {
-      display: inline-block;
-      padding: 0.35rem 1rem;
-      background: rgba(140,106,74,0.12);
-      border: 1px solid rgba(140,106,74,0.35);
-      border-radius: 999px;
-      font-size: 0.8rem;
-      color: #8c6a4a;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 1.8rem;
-      animation: fadeUp 0.8s ease both;
-    }
-
-    .hero-name {
-      font-size: clamp(3rem, 8vw, 6.5rem);
-      font-weight: 800;
-      line-height: 1.05;
-      letter-spacing: -0.03em;
-      background: linear-gradient(135deg, #5d3a1a 20%, #8c6a4a 55%, #5d8f6e 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      animation: fadeUp 0.8s 0.1s ease both;
-    }
-
-    .typewriter-wrap {
-      margin-top: 1.2rem;
-      font-size: clamp(1rem, 2.5vw, 1.3rem);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0;
-      min-height: 2em;
-      animation: fadeUp 0.8s 0.2s ease both;
-    }
-
-    #typewriter {
-      background: linear-gradient(90deg, var(--accent1), var(--accent2));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      font-weight: 600;
-    }
-
-    .tw-cursor {
-      display: inline-block;
-      width: 2px;
-      height: 1.1em;
-      background: var(--accent2);
-      margin-left: 3px;
-      vertical-align: middle;
-      border-radius: 1px;
-      animation: blink 0.75s step-end infinite;
-    }
-
-    @keyframes blink {
-      0%, 100% { opacity: 1; }
-      50%       { opacity: 0; }
-    }
-
-    .hero-cta {
-      margin-top: 2.8rem;
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-      justify-content: center;
-      animation: fadeUp 0.8s 0.35s ease both;
-    }
-
-    .btn {
-      padding: 0.75rem 1.8rem;
-      border-radius: 999px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: none;
-      transition: transform 0.2s, box-shadow 0.2s;
-      display: inline-block;
-    }
-    .btn:hover { transform: translateY(-2px); }
-
-    .btn-primary {
-      background: var(--grad);
-      color: #fff;
-      border: none;
-      box-shadow: 0 4px 20px rgba(140,106,74,0.25);
-    }
-    .btn-primary:hover { box-shadow: 0 6px 28px rgba(140,106,74,0.38); }
-
-    .btn-outline {
-      background: transparent;
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-    .btn-outline:hover { border-color: var(--accent1); color: var(--accent1); }
-
-    .scroll-hint {
-      position: absolute;
-      bottom: 2rem;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.4rem;
-      color: var(--muted);
-      font-size: 0.75rem;
-      letter-spacing: 0.06em;
-      animation: fadeUp 1s 0.8s ease both;
-    }
-    .scroll-hint .arrow {
-      width: 1px;
-      height: 36px;
-      background: linear-gradient(to bottom, var(--accent1), transparent);
-      animation: scrollArrow 1.5s ease-in-out infinite;
-    }
-    @keyframes scrollArrow {
-      0%, 100% { transform: scaleY(1); opacity: 1; }
-      50%       { transform: scaleY(0.6); opacity: 0.4; }
-    }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(24px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    /* ── Section shared ── */
-    .section-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 6rem 2rem;
-    }
-
-    .section-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.78rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--accent2);
-      margin-bottom: 1rem;
-    }
-    .section-tag::before {
-      content: '';
-      display: block;
-      width: 20px; height: 1px;
-      background: var(--accent2);
-    }
-
-    .section-title {
-      font-size: clamp(2rem, 4vw, 2.8rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-bottom: 1rem;
-    }
-
-    .reveal { transition: opacity 0.7s ease, transform 0.7s ease; }
-    .reveal.will-animate { opacity: 0; transform: translateY(32px); }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-
-    /* ── About ── */
-    #about { background: var(--surface); }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
-      align-items: center;
-      margin-top: 3rem;
-    }
-
-    .about-text p {
-      color: var(--muted);
-      margin-bottom: 1.2rem;
-      font-size: 1.05rem;
-      line-height: 1.8;
-    }
-
-    .skills-group { margin-top: 1.5rem; }
-    .skills-group + .skills-group { margin-top: 1rem; }
-
-    .skills-group-label {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      margin-bottom: 0.5rem;
-    }
-
-    .skills-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    .skill-tag {
-      padding: 0.3rem 0.8rem;
-      background: rgba(140,106,74,0.1);
-      border: 1px solid rgba(140,106,74,0.28);
-      border-radius: 6px;
-      font-size: 0.82rem;
-      color: #7a5535;
-      transition: background 0.2s, border-color 0.2s;
-    }
-    .skill-tag:hover {
-      background: rgba(140,106,74,0.2);
-      border-color: rgba(140,106,74,0.5);
-    }
-
-    .about-visual { display: flex; justify-content: center; }
-
-    .avatar-frame { position: relative; width: 260px; height: 260px; }
-    .avatar-inner {
-      width: 100%; height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      user-select: none;
-    }
-
-    /* ── Education ── */
-    #education { background: var(--bg); }
-
-    .edu-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 1.8rem 2rem;
-      margin-top: 2.5rem;
-    }
-
-    .edu-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      padding-bottom: 1.2rem;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 1.4rem;
-    }
-
-    .edu-school { font-size: 1.1rem; font-weight: 700; }
-    .edu-degree { color: var(--muted); font-size: 0.9rem; margin-top: 0.25rem; }
-    .edu-date {
-      font-size: 0.84rem;
-      color: var(--accent2);
-      font-weight: 600;
-      white-space: nowrap;
-      padding-top: 0.2rem;
-    }
-
-    .edu-block { margin-bottom: 1.2rem; }
-    .edu-block:last-child { margin-bottom: 0; }
-
-    .edu-block-label {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      margin-bottom: 0.6rem;
-    }
-
-    .edu-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-
-    .edu-tag {
-      padding: 0.28rem 0.75rem;
-      border-radius: 6px;
-      font-size: 0.8rem;
-    }
-    .edu-tag-score {
-      background: rgba(140,106,74,0.1);
-      border: 1px solid rgba(140,106,74,0.25);
-      color: var(--accent1);
-    }
-    .edu-tag-current {
-      background: rgba(93,143,110,0.1);
-      border: 1px solid rgba(93,143,110,0.25);
-      color: var(--accent2);
-    }
-
-    /* ── Experience ── */
-    #experience { background: var(--surface); }
-
-    .exp-list { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1.5rem; }
-
-    .exp-card {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 1.8rem 2rem;
-    }
-
-    .exp-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 1.2rem;
-    }
-
-    .exp-role { font-size: 1rem; font-weight: 700; }
-    .exp-org { color: var(--muted); font-size: 0.88rem; margin-top: 0.2rem; }
-    .exp-date {
-      font-size: 0.84rem;
-      color: var(--accent2);
-      font-weight: 600;
-      white-space: nowrap;
-      padding-top: 0.15rem;
-    }
-
-    .exp-bullets {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.7rem;
-    }
-    .exp-bullets li {
-      font-size: 0.9rem;
-      color: var(--muted);
-      line-height: 1.75;
-      padding-left: 1.2rem;
-      position: relative;
-    }
-    .exp-bullets li::before {
-      content: '—';
-      position: absolute;
-      left: 0;
-      color: var(--accent1);
-      font-weight: 600;
-    }
-
-    .exp-paper {
-      margin-top: 1rem;
-      padding: 0.85rem 1rem;
-      background: rgba(140,106,74,0.06);
-      border: 1px solid rgba(140,106,74,0.2);
-      border-radius: 8px;
-      font-size: 0.85rem;
-      color: var(--muted);
-      line-height: 1.65;
-    }
-    .exp-paper a {
-      color: var(--accent1);
-      text-decoration: none;
-    }
-    .exp-paper a:hover { text-decoration: underline; }
-
-    /* ── Projects ── */
-    #projects { background: var(--bg); }
-
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 1.5rem;
-      margin-top: 3rem;
-    }
-
-    .project-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 1.8rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-      cursor: default;
-      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
-      position: relative;
-      overflow: hidden;
-    }
-    .project-card::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: var(--grad);
-      opacity: 0;
-      transition: opacity 0.3s;
-      z-index: 0;
-    }
-    .project-card:hover { transform: translateY(-6px); border-color: var(--accent1); box-shadow: 0 16px 48px rgba(140,106,74,0.15); }
-    .project-card:hover::before { opacity: 0.03; }
-    .project-card > * { position: relative; z-index: 1; }
-
-    .project-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-    }
-
-    .project-icon {
-      width: 44px; height: 44px;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.3rem;
-      flex-shrink: 0;
-    }
-
-    .project-links { display: flex; gap: 0.5rem; align-items: center; }
-    .project-links a {
-      width: 32px; height: 32px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: center;
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.85rem;
-      transition: color 0.2s, border-color 0.2s;
-    }
-    .project-links a:hover { color: var(--text); border-color: var(--accent1); }
-
-    .badge-wip {
-      display: inline-flex;
-      align-items: center;
-      padding: 0.2rem 0.6rem;
-      background: rgba(201,123,75,0.15);
-      border: 1px solid rgba(201,123,75,0.35);
-      border-radius: 4px;
-      font-size: 0.7rem;
-      color: var(--accent3);
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      white-space: nowrap;
-    }
-
-    .project-name { font-size: 1.1rem; font-weight: 700; letter-spacing: -0.01em; }
-
-    .project-desc { color: var(--muted); font-size: 0.92rem; line-height: 1.7; }
-
-    .project-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      margin-top: auto;
-    }
-    .project-tag {
-      padding: 0.2rem 0.65rem;
-      background: rgba(93,143,110,0.1);
-      border: 1px solid rgba(93,143,110,0.25);
-      border-radius: 4px;
-      font-size: 0.75rem;
-      color: var(--accent2);
-    }
-
-    /* ── Contact ── */
-    #contact { background: var(--surface); text-align: center; }
-
-    .contact-inner {
-      max-width: 640px;
-      margin: 0 auto;
-      padding: 6rem 2rem;
-    }
-
-    .contact-desc {
-      color: var(--muted);
-      margin: 1.5rem 0 2.5rem;
-      font-size: 1.05rem;
-      line-height: 1.8;
-    }
-
-    .contact-links {
-      display: flex;
-      justify-content: center;
-      gap: 1.2rem;
-      flex-wrap: wrap;
-    }
-
-    .contact-card {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      padding: 1rem 1.8rem;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      text-decoration: none;
-      color: var(--text);
-      font-size: 0.95rem;
-      font-weight: 500;
-      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
-      min-width: 200px;
-      justify-content: center;
-    }
-    .contact-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--accent1);
-      box-shadow: 0 8px 32px rgba(140,106,74,0.15);
-    }
-    .contact-card .icon { font-size: 1.2rem; }
-
-    /* ── Footer ── */
-    footer {
-      text-align: center;
-      padding: 2rem;
-      color: var(--muted);
-      font-size: 0.8rem;
-      border-top: 1px solid var(--border);
-      background: var(--bg);
-    }
-    footer span {
-      background: var(--grad);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    /* ── Responsive ── */
-    @media (max-width: 700px) {
-      nav { padding: 1rem 1.2rem; }
-      .nav-links { display: none; }
-      .about-grid { grid-template-columns: 1fr; }
-      .about-visual { order: -1; }
-      .avatar-frame { width: 180px; height: 180px; }
-      .edu-header { flex-direction: column; gap: 0.3rem; }
-      .exp-header { flex-direction: column; gap: 0.3rem; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pu Zhang · The Garden</title>
+<meta name="description" content="Pu Zhang (张朴) — final-year Computer Science student at the University of Kent. Projects, experience and CV.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%233E5E48'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23D98A9C'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23E8B04B'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}body{margin:0;background:#F4F0E4}
+[hidden]{display:none!important}
+svg{max-width:100%;height:auto}
+a{color:#2F4A3A}a:hover{color:#A4566A}
+.packet{transition:transform .25s ease, box-shadow .25s ease}
+.packet:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 18px 30px rgba(47,74,58,.18)}
+.btn{transition:background .2s ease, transform .2s ease}
+.btn:hover{transform:translateY(-2px)}
+</style>
 </head>
 <body>
+<div style="font-family: Karla, system-ui, sans-serif; color: #2B3A30; background: #F4F0E4; min-height: 100vh; position: relative">
 
-<!-- Nav -->
-<nav>
-  <div class="nav-logo" data-zh="张朴" data-en="Zhang Pu">张朴</div>
-  <div class="nav-right">
-    <ul class="nav-links">
-      <li><a href="#about"      data-zh="关于"   data-en="About">关于</a></li>
-      <li><a href="#education"  data-zh="教育"   data-en="Education">教育</a></li>
-      <li><a href="#experience" data-zh="经历"   data-en="Experience">经历</a></li>
-      <li><a href="#projects"   data-zh="项目"   data-en="Projects">项目</a></li>
-      <li><a href="#contact"    data-zh="联系"   data-en="Contact">联系</a></li>
-    </ul>
-    <div class="lang-toggle">
-      <button id="btn-zh" class="active" onclick="setLang('zh')">中文</button>
-      <button id="btn-en"                onclick="setLang('en')">EN</button>
-    </div>
-  </div>
+<!-- hedge top border -->
+<svg aria-hidden="true" viewBox="0 0 1440 60" preserveAspectRatio="none" style="display: block; width: 100%; height: 48px">
+<path d="M0 0H1440V30C1410 54 1380 54 1350 30C1320 54 1290 54 1260 30C1230 54 1200 54 1170 30C1140 54 1110 54 1080 30C1050 54 1020 54 990 30C960 54 930 54 900 30C870 54 840 54 810 30C780 54 750 54 720 30C690 54 660 54 630 30C600 54 570 54 540 30C510 54 480 54 450 30C420 54 390 54 360 30C330 54 300 54 270 30C240 54 210 54 180 30C150 54 120 54 90 30C60 54 30 54 0 30Z" fill="#3E5E48"></path>
+</svg>
+
+<!-- nav -->
+<nav style="max-width: 1200px; margin: 0 auto; padding: 20px 32px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+<a href="#top" style="font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 700; text-decoration: none; color: #2F4A3A">Pu Zhang<span style="color: #A4566A">·</span>张朴</a>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center; font-size: 15px">
+<a href="#gardener" style="text-decoration: none">The Gardener</a>
+<a href="#beds" style="text-decoration: none">Flower Walk</a>
+<a href="#greenhouse" style="text-decoration: none">Palm House</a>
+<a href="#shed" style="text-decoration: none">Potting Shed</a>
+<a href="#gate" style="text-decoration: none">Garden Gate</a>
+<button type="button" class="btn" data-cv-toggle aria-controls="cv" aria-expanded="false" style="font-family: inherit; font-size: 15px; font-weight: 700; padding: 12px 20px; min-height: 44px; border-radius: 999px; border: 2px solid #2F4A3A; background: transparent; color: #2F4A3A; cursor: pointer" id="cvNavBtn">My CV</button>
+</div>
 </nav>
 
-<!-- Hero -->
-<section id="hero">
-  <div class="orb orb-1"></div>
-  <div class="orb orb-2"></div>
-  <div class="orb orb-3"></div>
-
-  <div class="hero-badge" data-zh="个人作品集" data-en="Portfolio">个人作品集</div>
-  <h1 class="hero-name" data-zh="张朴" data-en="Zhang Pu">张朴</h1>
-  <div class="typewriter-wrap">
-    <span id="typewriter"></span><span class="tw-cursor"></span>
-  </div>
-  <div class="hero-cta">
-    <a href="#projects" class="btn btn-primary" data-zh="查看项目" data-en="View Projects">查看项目</a>
-    <a href="#contact"  class="btn btn-outline"  data-zh="联系我"   data-en="Contact Me">联系我</a>
-  </div>
-
-  <div class="scroll-hint">
-    <span data-zh="向下滚动" data-en="Scroll">向下滚动</span>
-    <div class="arrow"></div>
-  </div>
+<!-- quick CV panel -->
+<section aria-label="Quick CV" id="cv" hidden style="max-width: 1200px; margin: 0 auto 8px; padding: 0 32px; box-sizing: border-box">
+<div style="background: #FFFDF7; border: 2px solid #2F4A3A; border-radius: 18px; padding: 28px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; box-shadow: 6px 6px 0 #C9D6C1">
+<div><div style="font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #6B7C6F; font-weight: 700">Education</div><p style="margin: 8px 0 0; line-height: 1.5"><b>BSc (Hons) Computer Science</b><br>University of Kent · 2024–2027 (expected)<br>Fundamentals of AI 86 · Functional Programming 84</p></div>
+<div><div style="font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #6B7C6F; font-weight: 700">Experience</div><p style="margin: 8px 0 0; line-height: 1.5"><b>AI Product Intern, Lenovo</b> · Jun–Aug 2026<br>Audited 1,273 AI-classified conversations; retested 200 real ITSM cases<br><b>IEEE EIECS 2023</b> · 4th author</p></div>
+<div><div style="font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #6B7C6F; font-weight: 700">Skills</div><p style="margin: 8px 0 0; line-height: 1.5">Java · Python · JavaScript · SQL<br>JUnit · PostgreSQL · Git · Figma<br>DeepSeek API · Claude API</p></div>
+<div style="display: flex; flex-direction: column; gap: 10px; justify-content: center"><a href="mailto:zhangpu171@gmail.com" class="btn" style="text-align: center; background: #2F4A3A; color: #FFFDF7; text-decoration: none; font-weight: 700; padding: 12px; border-radius: 999px">Email me</a><a href="https://github.com/nosananolife-y" target="_blank" rel="noopener" class="btn" style="text-align: center; border: 2px solid #2F4A3A; text-decoration: none; font-weight: 700; padding: 10px; border-radius: 999px">GitHub</a><a href="cv.pdf" target="_blank" rel="noopener" class="btn" style="text-align: center; text-decoration: underline; font-weight: 700; padding: 6px">Download CV (PDF)</a></div>
+</div>
 </section>
 
-<!-- About -->
-<section id="about">
-  <div class="section-inner">
-    <div class="reveal">
-      <div class="section-tag" data-zh="关于我" data-en="About Me">关于我</div>
-      <h2 class="section-title" data-zh="你好，我是张朴 👋" data-en="Hi, I'm Zhang Pu 👋">你好，我是张朴 👋</h2>
-    </div>
-    <div class="about-grid">
-      <div class="about-text reveal" style="transition-delay:0.1s">
-        <p data-zh="目前就读于英国肯特大学计算机科学专业大三（Final Year），预计 2027 年 6 月毕业。对以人为本的 AI、AI 系统评估、人机交互及软件开发方向感兴趣。目前正在申请 2027 年入学的硕士项目，同时开放实习和工作机会。"
-           data-en="Final-year Computer Science student at the University of Kent, UK, expected to graduate June 2027. Interested in human-centred AI, AI system evaluation, human-computer interaction, and software development. Currently applying for MSc programmes starting 2027, and open to internship and graduate opportunities.">
-          目前就读于英国肯特大学计算机科学专业大三（Final Year），预计 2027 年 6 月毕业。对以人为本的 AI、AI 系统评估、人机交互及软件开发方向感兴趣。目前正在申请 2027 年入学的硕士项目，同时开放实习和工作机会。
-        </p>
+<!-- hero -->
+<header id="top" style="max-width: 1200px; margin: 0 auto; padding: 40px 32px 72px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 1 1 460px; min-width: 0">
+<div style="display: inline-flex; gap: 8px; align-items: center; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: #A4566A">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A4566A" stroke-width="2"><path d="M12 21V11"></path><path d="M12 13c-4 0-6-3-6-7 4 0 6 3 6 7z"></path><path d="M12 11c0-4 2-7 7-7 0 4-3 7-7 7z"></path></svg>
+Est. Canterbury, Kent
+</div>
+<h1 style="font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(48px, 7vw, 92px); line-height: .95; margin: 18px 0 20px; color: #2F4A3A">Welcome to<br><i style="color: #A4566A">my garden.</i></h1>
+<p style="font-size: 19px; line-height: 1.6; max-width: 520px; margin: 0 0 32px">I'm <b>Pu Zhang</b>, a final-year Computer Science student at the University of Kent. I grow small, useful things with code — and I'm especially curious about <b>human-centred AI</b>, <b>AI evaluation</b> and <b>HCI</b>.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px">
+<a href="#beds" class="btn" style="background: #2F4A3A; color: #FFFDF7; text-decoration: none; font-weight: 700; padding: 16px 28px; border-radius: 999px">Wander the garden →</a>
+<button type="button" class="btn" data-cv-toggle aria-controls="cv" aria-expanded="false" style="font-family: inherit; font-size: 16px; font-weight: 700; padding: 14px 26px; border-radius: 999px; border: 2px solid #2F4A3A; background: transparent; color: #2F4A3A; cursor: pointer">My CV</button>
+</div>
+<p style="margin: 22px 0 0; font-size: 14px; color: #5E6E62">Open to internships, graduate roles &amp; 2027 MSc entry.</p>
+</div>
+<!-- rose arch -->
+<div style="flex: 1 1 380px; min-width: 0; display: flex; justify-content: center">
+<svg role="img" aria-label="Illustrated rose-covered garden arch" viewBox="0 0 400 440" style="width: 100%; max-width: 440px; height: auto">
+<ellipse cx="200" cy="420" rx="190" ry="16" fill="#C9D6C1"></ellipse>
+<path d="M150 420 L175 300 H225 L250 420Z" fill="#E6DCC4"></path>
+<path d="M70 420V200a130 130 0 0 1 260 0v220" fill="none" stroke="#6B5A43" stroke-width="14"></path>
+<path d="M95 420V200a105 105 0 0 1 210 0v220" fill="none" stroke="#6B5A43" stroke-width="5" stroke-dasharray="2 14"></path>
+<g fill="#4F7458"><circle cx="70" cy="190" r="26"></circle><circle cx="92" cy="128" r="28"></circle><circle cx="140" cy="86" r="30"></circle><circle cx="200" cy="72" r="32"></circle><circle cx="260" cy="86" r="30"></circle><circle cx="308" cy="128" r="28"></circle><circle cx="330" cy="190" r="26"></circle><circle cx="66" cy="270" r="22"></circle><circle cx="334" cy="270" r="22"></circle><circle cx="70" cy="350" r="24"></circle><circle cx="330" cy="350" r="24"></circle></g>
+<g fill="#3E5E48"><circle cx="110" cy="160" r="14"></circle><circle cx="290" cy="160" r="14"></circle><circle cx="170" cy="100" r="12"></circle><circle cx="232" cy="100" r="12"></circle></g>
+<g fill="#D98A9C"><circle cx="82" cy="150" r="11"></circle><circle cx="150" cy="70" r="10"></circle><circle cx="214" cy="56" r="12"></circle><circle cx="282" cy="104" r="10"></circle><circle cx="326" cy="222" r="11"></circle><circle cx="58" cy="300" r="10"></circle><circle cx="342" cy="330" r="10"></circle><circle cx="80" cy="384" r="9"></circle></g>
+<g fill="#F2C6CF"><circle cx="118" cy="104" r="8"></circle><circle cx="250" cy="70" r="8"></circle><circle cx="318" cy="160" r="9"></circle><circle cx="60" cy="220" r="8"></circle><circle cx="338" cy="280" r="7"></circle></g>
+<g fill="#E8B04B"><circle cx="186" cy="84" r="5"></circle><circle cx="300" cy="196" r="5"></circle><circle cx="96" cy="250" r="5"></circle></g>
+<rect x="160" y="396" width="80" height="10" rx="3" fill="#6B5A43"></rect>
+</svg>
+</div>
+</header>
 
-        <div class="skills-group">
-          <div class="skills-group-label" data-zh="主要使用" data-en="Primary">主要使用</div>
-          <div class="skills-grid">
-            <span class="skill-tag">Java</span>
-            <span class="skill-tag">Python</span>
-            <span class="skill-tag">JavaScript</span>
-            <span class="skill-tag">SQL</span>
-          </div>
-        </div>
-        <div class="skills-group">
-          <div class="skills-group-label" data-zh="接触过" data-en="Familiar With">接触过</div>
-          <div class="skills-grid">
-            <span class="skill-tag">HTML/CSS</span>
-            <span class="skill-tag">Haskell</span>
-            <span class="skill-tag">JUnit</span>
-            <span class="skill-tag">PostgreSQL</span>
-            <span class="skill-tag">Git</span>
-            <span class="skill-tag">Figma</span>
-            <span class="skill-tag">DeepSeek API</span>
-            <span class="skill-tag">Claude API</span>
-          </div>
-        </div>
-      </div>
-      <div class="about-visual reveal" style="transition-delay:0.2s">
-        <div class="avatar-frame">
-          <div class="avatar-inner">
-            <svg width="140" height="140" viewBox="0 0 120 120">
-              <defs>
-                <linearGradient id="avatarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#8c6a4a"/>
-                  <stop offset="100%" stop-color="#5d8f6e"/>
-                </linearGradient>
-              </defs>
-              <rect x="4" y="4" width="112" height="112" rx="28" fill="#f5ede2"/>
-              <rect x="4" y="4" width="112" height="112" rx="28" fill="none" stroke="url(#avatarGrad)" stroke-width="2.5"/>
-              <text x="60" y="50" text-anchor="middle" font-size="13" fill="#9a8072" font-family="system-ui" letter-spacing="3">ZHANG</text>
-              <text x="60" y="80" text-anchor="middle" font-size="30" font-weight="700" fill="#5d3a1a" font-family="system-ui">朴</text>
-            </svg>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+<!-- gardener -->
+<section id="gardener" style="background: #E7EDDF; padding: 72px 32px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px">
+<div style="flex: 1 1 320px; min-width: 0">
+<div style="font-size: 13px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: #A4566A">I · The White Garden</div>
+<h2 style="font-family: 'Cormorant Garamond', serif; font-size: 52px; font-weight: 600; margin: 10px 0 12px; color: #2F4A3A; line-height: 1">Rooted in Kent</h2>
+<p style="margin: 0 0 18px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 19px; color: #5E6E62">After the White Garden at Sissinghurst, Kent: white, green and silver only.</p>
+<svg role="img" aria-label="Line drawing of the Elizabethan tower at Sissinghurst with white flowers" width="220" height="230" viewBox="0 0 220 230">
+<path d="M82 70H138V215H82Z" fill="#C98A6B"></path>
+<path d="M58 40H84V215H58ZM136 40H162V215H136Z" fill="#B9775A"></path>
+<path d="M58 40c0-14 26-14 26 0M136 40c0-14 26-14 26 0" fill="#6B5A43"></path>
+<path d="M71 26V12M149 26V12" stroke="#6B5A43" stroke-width="2"></path>
+<path d="M149 12h14l-4 4 4 4h-14" fill="#A4566A"></path>
+<path d="M82 70l5-8h46l5 8" fill="#A86F55"></path>
+<path d="M98 215v-34a12 12 0 0 1 24 0v34Z" fill="#3E5E48"></path>
+<g fill="#F4F0E4"><rect x="102" y="96" width="16" height="22" rx="2"></rect><rect x="102" y="134" width="16" height="22" rx="2"></rect><rect x="66" y="80" width="10" height="16" rx="2"></rect><rect x="144" y="80" width="10" height="16" rx="2"></rect><rect x="66" y="130" width="10" height="16" rx="2"></rect><rect x="144" y="130" width="10" height="16" rx="2"></rect></g>
+<path d="M0 215H220" stroke="#4F7458" stroke-width="3"></path>
+<g stroke="#4F7458" stroke-width="2"><path d="M18 215v-22M40 215v-30M180 215v-26M202 215v-20M28 215v-14M192 215v-14"></path></g>
+<g fill="#FFFDF7" stroke="#C9D6C1" stroke-width="1.5"><circle cx="18" cy="190" r="8"></circle><circle cx="40" cy="182" r="9"></circle><circle cx="28" cy="199" r="6"></circle><circle cx="180" cy="186" r="9"></circle><circle cx="202" cy="192" r="7"></circle><circle cx="192" cy="199" r="6"></circle></g>
+<g fill="#E8B04B"><circle cx="18" cy="190" r="2.5"></circle><circle cx="40" cy="182" r="3"></circle><circle cx="180" cy="186" r="3"></circle><circle cx="202" cy="192" r="2.5"></circle></g>
+</svg>
+</div>
+<div style="flex: 2 1 520px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
+<div style="background: #FFFDF7; border-radius: 16px; padding: 24px"><div style="font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 700; color: #2F4A3A">University of Kent</div><p style="margin: 8px 0 0; line-height: 1.55">BSc (Hons) Computer Science, 2024 – Jun 2027 (expected). Year-two highlights: Fundamentals of AI <b>86</b>, Functional Programming <b>84</b>, Web Development <b>77</b>, Software Development <b>77</b>.</p></div>
+<div style="background: #FFFDF7; border-radius: 16px; padding: 24px"><div style="font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 700; color: #2F4A3A">Growing this season</div><p style="margin: 8px 0 0; line-height: 1.55">Machine Learning, Deep Learning, Theory &amp; Practice of Concurrency, Computer Networks, and a five-person Group Project.</p></div>
+</div>
+</div>
 </section>
 
-<!-- Education -->
-<section id="education">
-  <div class="section-inner">
-    <div class="reveal">
-      <div class="section-tag" data-zh="学历" data-en="Education">学历</div>
-      <h2 class="section-title" data-zh="教育背景" data-en="Education">教育背景</h2>
-    </div>
+<!-- seed packets -->
+<section id="beds" style="max-width: 1200px; margin: 0 auto; padding: 80px 32px">
+<div style="font-size: 13px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: #A4566A">II · The Flower Walk</div>
+<h2 style="font-family: 'Cormorant Garamond', serif; font-size: 52px; font-weight: 600; margin: 10px 0 8px; color: #2F4A3A; line-height: 1">Things I've grown</h2>
+<p style="margin: 0 0 40px; font-size: 17px; color: #5E6E62">A stroll in the spirit of the Flower Walk in Kensington Gardens. Every project is a seed packet: what it is, what it's made of, and where to see it bloom.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 28px">
+<article class="packet" style="background: #FFFDF7; border: 2px solid #2F4A3A; border-radius: 6px 6px 14px 14px; overflow: hidden; display: flex; flex-direction: column">
+<div style="background: #F2C6CF; padding: 18px 20px 14px; border-bottom: 2px dashed #2F4A3A; display: flex; justify-content: space-between; align-items: flex-start">
+<div><div style="font-size: 11px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: #2B3A30">AI · Education</div><div style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 15px; color: #2B3A30; margin-top: 2px">Quizzicus intelligens</div></div>
+<svg aria-hidden="true" width="44" height="44" viewBox="0 0 44 44"><path d="M22 42V22" stroke="#2F4A3A" stroke-width="2.5"></path><path d="M22 32c-6 0-9-4-9-9 6 0 9 4 9 9z" fill="#4F7458"></path><circle cx="22" cy="14" r="9" fill="#D98A9C"></circle><circle cx="22" cy="14" r="3.5" fill="#E8B04B"></circle></svg>
+</div>
+<div style="padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 10px; flex-grow: 1">
+<h3 style="font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 700; margin: 0; color: #2F4A3A; line-height: 1.1">AI Quiz Assistant</h3>
+<p style="margin: 0; line-height: 1.55; font-size: 15px; flex-grow: 1">Paste notes or a topic and it generates questions with worked answers, so revision takes minutes, not hours.</p>
+<div style="font-size: 13px; color: #5E6E62"><b style="color: #2B3A30">Sown with:</b> HTML/CSS, JavaScript, DeepSeek API</div>
+<div style="display: flex; gap: 16px; font-weight: 700; font-size: 14px">
+<a target="_blank" rel="noopener" href="https://nosananolife-y.github.io/my-portfolio/quiz/index.html">Live demo ↗</a>
+<a target="_blank" rel="noopener" href="https://github.com/nosananolife-y/my-portfolio/tree/main/quiz">Code ↗</a>
 
-    <div class="edu-card reveal" style="transition-delay:0.1s">
-      <div class="edu-header">
-        <div>
-          <div class="edu-school">University of Kent</div>
-          <div class="edu-degree" data-zh="计算机科学（荣誉）学士" data-en="BSc (Hons) Computer Science">计算机科学（荣誉）学士</div>
-        </div>
-        <div class="edu-date" data-zh="2024 年 9 月 – 2027 年 6 月（预计）" data-en="Sep 2024 – Jun 2027 (Expected)">2024 年 9 月 – 2027 年 6 月（预计）</div>
-      </div>
+</div>
+</div>
+</article>
 
-      <div class="edu-block">
-        <div class="edu-block-label" data-zh="二年级高分课程" data-en="Stage 2 Highlights">二年级高分课程</div>
-        <div class="edu-tags">
-          <span class="edu-tag edu-tag-score">Fundamentals of AI &nbsp;86</span>
-          <span class="edu-tag edu-tag-score">Functional Programming &nbsp;84</span>
-          <span class="edu-tag edu-tag-score">Web Development &nbsp;77</span>
-          <span class="edu-tag edu-tag-score">Software Development &nbsp;77</span>
-        </div>
-      </div>
+<article class="packet" style="background: #FFFDF7; border: 2px solid #2F4A3A; border-radius: 6px 6px 14px 14px; overflow: hidden; display: flex; flex-direction: column">
+<div style="background: #C9D6C1; padding: 18px 20px 14px; border-bottom: 2px dashed #2F4A3A; display: flex; justify-content: space-between; align-items: flex-start">
+<div><div style="font-size: 11px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: #2B3A30">Security · Tool</div><div style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 15px; color: #2B3A30; margin-top: 2px">Clavis fortissima</div></div>
+<svg aria-hidden="true" width="44" height="44" viewBox="0 0 44 44"><path d="M22 42V22" stroke="#2F4A3A" stroke-width="2.5"></path><path d="M22 32c-6 0-9-4-9-9 6 0 9 4 9 9z" fill="#4F7458"></path><circle cx="22" cy="14" r="9" fill="#7FA0C8"></circle><circle cx="22" cy="14" r="3.5" fill="#E8B04B"></circle></svg>
+</div>
+<div style="padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 10px; flex-grow: 1">
+<h3 style="font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 700; margin: 0; color: #2F4A3A; line-height: 1.1">Password Strength Checker</h3>
+<p style="margin: 0; line-height: 1.55; font-size: 15px; flex-grow: 1">Live strength scoring with a rule-by-rule checklist, plus a random password generator with custom length and character sets.</p>
+<div style="font-size: 13px; color: #5E6E62"><b style="color: #2B3A30">Sown with:</b> JavaScript, HTML/CSS</div>
+<div style="display: flex; gap: 16px; font-weight: 700; font-size: 14px">
+<a target="_blank" rel="noopener" href="https://nosananolife-y.github.io/my-portfolio/password-checker/index.html">Live demo ↗</a>
+<a target="_blank" rel="noopener" href="https://github.com/nosananolife-y/my-portfolio/tree/main/password-checker">Code ↗</a>
 
-      <div class="edu-block">
-        <div class="edu-block-label" data-zh="大三在读课程" data-en="Stage 3 (Current)">大三在读课程</div>
-        <div class="edu-tags">
-          <span class="edu-tag edu-tag-current">Machine Learning Algorithms</span>
-          <span class="edu-tag edu-tag-current">Deep Learning</span>
-          <span class="edu-tag edu-tag-current">Theory and Practice of Concurrency</span>
-          <span class="edu-tag edu-tag-current">Computer Networks</span>
-          <span class="edu-tag edu-tag-current">Group Project</span>
-        </div>
-      </div>
-    </div>
-  </div>
+</div>
+</div>
+</article>
+
+<article class="packet" style="background: #FFFDF7; border: 2px solid #2F4A3A; border-radius: 6px 6px 14px 14px; overflow: hidden; display: flex; flex-direction: column">
+<div style="background: #F3DDA6; padding: 18px 20px 14px; border-bottom: 2px dashed #2F4A3A; display: flex; justify-content: space-between; align-items: flex-start">
+<div><div style="font-size: 11px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: #2B3A30">Productivity</div><div style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 15px; color: #2B3A30; margin-top: 2px">Allium concentratum</div></div>
+<svg aria-hidden="true" width="44" height="44" viewBox="0 0 44 44"><path d="M22 42V22" stroke="#2F4A3A" stroke-width="2.5"></path><path d="M22 32c-6 0-9-4-9-9 6 0 9 4 9 9z" fill="#4F7458"></path><circle cx="22" cy="14" r="9" fill="#B48ACB"></circle><circle cx="22" cy="14" r="3.5" fill="#E8B04B"></circle></svg>
+</div>
+<div style="padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 10px; flex-grow: 1">
+<h3 style="font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 700; margin: 0; color: #2F4A3A; line-height: 1.1">Study Planner</h3>
+<p style="margin: 0; line-height: 1.55; font-size: 15px; flex-grow: 1">Tasks with categories, priorities and progress tracking — and an animated SVG onion focus timer. Data persists locally.</p>
+<div style="font-size: 13px; color: #5E6E62"><b style="color: #2B3A30">Sown with:</b> HTML/CSS, JavaScript, localStorage</div>
+<div style="display: flex; gap: 16px; font-weight: 700; font-size: 14px">
+<a target="_blank" rel="noopener" href="https://nosananolife-y.github.io/my-portfolio/study-planner/index.html">Live demo ↗</a>
+<a target="_blank" rel="noopener" href="https://github.com/nosananolife-y/my-portfolio/tree/main/study-planner">Code ↗</a>
+
+</div>
+</div>
+</article>
+
+<article class="packet" style="background: #FFFDF7; border: 2px solid #2F4A3A; border-radius: 6px 6px 14px 14px; overflow: hidden; display: flex; flex-direction: column">
+<div style="background: #C9D6C1; padding: 18px 20px 14px; border-bottom: 2px dashed #2F4A3A; display: flex; justify-content: space-between; align-items: flex-start">
+<div><div style="font-size: 11px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: #2B3A30">Team · Backend</div><div style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 15px; color: #2B3A30; margin-top: 2px">Pecunia testata</div></div>
+<svg aria-hidden="true" width="44" height="44" viewBox="0 0 44 44"><path d="M22 42V22" stroke="#2F4A3A" stroke-width="2.5"></path><path d="M22 32c-6 0-9-4-9-9 6 0 9 4 9 9z" fill="#4F7458"></path><circle cx="22" cy="14" r="9" fill="#D98A9C"></circle><circle cx="22" cy="14" r="3.5" fill="#E8B04B"></circle></svg>
+</div>
+<div style="padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 10px; flex-grow: 1">
+<h3 style="font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 700; margin: 0; color: #2F4A3A; line-height: 1.1">Payment Service Module</h3>
+<p style="margin: 0; line-height: 1.55; font-size: 15px; flex-grow: 1">Four-person COMP5009 project. I built the PaymentService and Payment classes — validation, fee calculation, payment ops — with JUnit 5 tests.</p>
+<div style="font-size: 13px; color: #5E6E62"><b style="color: #2B3A30">Sown with:</b> Java, JUnit 5</div>
+<div style="display: flex; gap: 16px; font-weight: 700; font-size: 14px">
+
+
+<span style="color: #5E6E62; font-weight: 500">Coursework · code private</span>
+</div>
+</div>
+</article>
+
+<article class="packet" style="background: #FFFDF7; border: 2px solid #2F4A3A; border-radius: 6px 6px 14px 14px; overflow: hidden; display: flex; flex-direction: column">
+<div style="background: #F2C6CF; padding: 18px 20px 14px; border-bottom: 2px dashed #2F4A3A; display: flex; justify-content: space-between; align-items: flex-start">
+<div><div style="font-size: 11px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: #2B3A30">Database</div><div style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 15px; color: #2B3A30; margin-top: 2px">Theatrum relationale</div></div>
+<svg aria-hidden="true" width="44" height="44" viewBox="0 0 44 44"><path d="M22 42V22" stroke="#2F4A3A" stroke-width="2.5"></path><path d="M22 32c-6 0-9-4-9-9 6 0 9 4 9 9z" fill="#4F7458"></path><circle cx="22" cy="14" r="9" fill="#E8B04B"></circle><circle cx="22" cy="14" r="3.5" fill="#E8B04B"></circle></svg>
+</div>
+<div style="padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 10px; flex-grow: 1">
+<h3 style="font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 700; margin: 0; color: #2F4A3A; line-height: 1.1">Drama School Database</h3>
+<p style="margin: 0; line-height: 1.55; font-size: 15px; flex-grow: 1">An 11-table relational schema in PostgreSQL with primary, foreign and domain constraints, plus complex multi-table queries.</p>
+<div style="font-size: 13px; color: #5E6E62"><b style="color: #2B3A30">Sown with:</b> PostgreSQL, SQL</div>
+<div style="display: flex; gap: 16px; font-weight: 700; font-size: 14px">
+
+<a target="_blank" rel="noopener" href="https://github.com/nosananolife-y/drama-school-db">Code ↗</a>
+
+</div>
+</div>
+</article>
+
+<article class="packet" style="background: #FFFDF7; border: 2px solid #2F4A3A; border-radius: 6px 6px 14px 14px; overflow: hidden; display: flex; flex-direction: column">
+<div style="background: #F3DDA6; padding: 18px 20px 14px; border-bottom: 2px dashed #2F4A3A; display: flex; justify-content: space-between; align-items: flex-start">
+<div><div style="font-size: 11px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: #2B3A30">HCI · Prototype</div><div style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 15px; color: #2B3A30; margin-top: 2px">Iter commodum</div></div>
+<svg aria-hidden="true" width="44" height="44" viewBox="0 0 44 44"><path d="M22 42V22" stroke="#2F4A3A" stroke-width="2.5"></path><path d="M22 32c-6 0-9-4-9-9 6 0 9 4 9 9z" fill="#4F7458"></path><circle cx="22" cy="14" r="9" fill="#7FA0C8"></circle><circle cx="22" cy="14" r="3.5" fill="#E8B04B"></circle></svg>
+</div>
+<div style="padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 10px; flex-grow: 1">
+<h3 style="font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 700; margin: 0; color: #2F4A3A; line-height: 1.1">CozyTrip Booking</h3>
+<p style="margin: 0; line-height: 1.55; font-size: 15px; flex-grow: 1">Five-person HCI project: an interactive hotel-booking prototype in Figma. I designed the ticket-options page and homepage calendar.</p>
+<div style="font-size: 13px; color: #5E6E62"><b style="color: #2B3A30">Sown with:</b> Figma, HCI</div>
+<div style="display: flex; gap: 16px; font-weight: 700; font-size: 14px">
+
+
+<span style="color: #5E6E62; font-weight: 500">Figma prototype</span>
+</div>
+</div>
+</article>
+
+<article class="packet" style="background: #FFFDF7; border: 2px solid #2F4A3A; border-radius: 6px 6px 14px 14px; overflow: hidden; display: flex; flex-direction: column">
+<div style="background: #E7EDDF; padding: 18px 20px 14px; border-bottom: 2px dashed #2F4A3A; display: flex; justify-content: space-between; align-items: flex-start">
+<div><div style="font-size: 11px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: #2B3A30">Seedling · In progress</div><div style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 15px; color: #2B3A30; margin-top: 2px">Attentio crescens</div></div>
+<svg aria-hidden="true" width="44" height="44" viewBox="0 0 44 44"><path d="M22 42V22" stroke="#2F4A3A" stroke-width="2.5"></path><path d="M22 32c-6 0-9-4-9-9 6 0 9 4 9 9z" fill="#4F7458"></path><circle cx="22" cy="14" r="9" fill="#C9D6C1"></circle><circle cx="22" cy="14" r="3.5" fill="#E8B04B"></circle></svg>
+</div>
+<div style="padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 10px; flex-grow: 1">
+<h3 style="font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 700; margin: 0; color: #2F4A3A; line-height: 1.1">Smart Focus</h3>
+<p style="margin: 0; line-height: 1.55; font-size: 15px; flex-grow: 1">Final-year group project (5 people) that detects and gently interrupts doom-scrolling habits.</p>
+<div style="font-size: 13px; color: #5E6E62"><b style="color: #2B3A30">Sown with:</b> Group project</div>
+<div style="display: flex; gap: 16px; font-weight: 700; font-size: 14px">
+
+
+<span style="color: #5E6E62; font-weight: 500">Still sprouting…</span>
+</div>
+</div>
+</article>
+
+</div>
 </section>
 
-<!-- Experience -->
-<section id="experience">
-  <div class="section-inner">
-    <div class="reveal">
-      <div class="section-tag" data-zh="工作与科研经历" data-en="Experience">工作与科研经历</div>
-      <h2 class="section-title" data-zh="实习 &amp; 研究" data-en="Internship &amp; Research">实习 &amp; 研究</h2>
-    </div>
-
-    <div class="exp-list">
-
-      <!-- Lenovo -->
-      <div class="exp-card reveal" style="transition-delay:0.05s">
-        <div class="exp-header">
-          <div>
-            <div class="exp-role" data-zh="AI 产品实习生" data-en="Product Intern (AI)">AI 产品实习生</div>
-            <div class="exp-org" data-zh="联想" data-en="Lenovo">联想</div>
-          </div>
-          <div class="exp-date" data-zh="2026 年 6–8 月" data-en="Jun – Aug 2026">2026 年 6–8 月</div>
-        </div>
-        <ul class="exp-bullets">
-          <li data-zh="人工审核了 1,273 条 AI 分类的用户对话，依据团队的三级评分标准，识别出自动评估将"用户需求未被充分解决"的对话标记为成功的情况。"
-              data-en="Manually reviewed 1,273 AI-classified user conversations against the team's 3-class rubric, identifying cases where automated evaluation marked a conversation as successful although the user's request had not been adequately addressed.">
-            人工审核了 1,273 条 AI 分类的用户对话，依据团队的三级评分标准，识别出自动评估将"用户需求未被充分解决"的对话标记为成功的情况。
-          </li>
-          <li data-zh="筛查因聊天机器人无法处理图片而升级的 ITSM 工单，对其更新后的图像理解功能重测了 200 个真实案例，逐一判断回答是否解决了原始问题；从中选出 15 个代表性案例向导师汇报。"
-              data-en="Screened ITSM tickets escalated because the chatbot could not handle images, re-tested 200 real cases on its updated image-understanding feature and judged whether each answer resolved the original issue; selected 15 representative cases to report to my mentor.">
-            筛查因聊天机器人无法处理图片而升级的 ITSM 工单，对其更新后的图像理解功能重测了 200 个真实案例，逐一判断回答是否解决了原始问题；从中选出 15 个代表性案例向导师汇报。
-          </li>
-          <li data-zh="设计了一份面向内部员工推广聊天机器人功能的演示文稿。"
-              data-en="Designed a presentation promoting the chatbot's features to internal employees.">
-            设计了一份面向内部员工推广聊天机器人功能的演示文稿。
-          </li>
-        </ul>
-      </div>
-
-      <!-- IEEE Research -->
-      <div class="exp-card reveal" style="transition-delay:0.12s">
-        <div class="exp-header">
-          <div>
-            <div class="exp-role" data-zh="科研参与者" data-en="Research">科研参与者</div>
-            <div class="exp-org">IEEE EIECS 2023</div>
-          </div>
-          <div class="exp-date" data-zh="2023 年 7–9 月" data-en="Jul – Sep 2023">2023 年 7–9 月</div>
-        </div>
-        <ul class="exp-bullets">
-          <li data-zh="第四作者（共 4 人）。负责收集字符图像、整理部分实验结果的图表，并分析各项评估指标。由帝国理工学院 Björn Schuller 教授指导，上海交通大学合办。"
-              data-en="Fourth author (of 4). Collected character images, organised experimental result figures, and analysed evaluation metrics. Supervised by Prof. Björn Schuller (Imperial College London), co-organised with Shanghai Jiao Tong University.">
-            第四作者（共 4 人）。负责收集字符图像、整理部分实验结果的图表，并分析各项评估指标。由帝国理工学院 Björn Schuller 教授指导，上海交通大学合办。
-          </li>
-        </ul>
-        <div class="exp-paper">
-          <span data-zh="论文：An Approach to Ensemble Simplified ResNet Models-Using Egyptian Hieroglyphs Data Set，2023 3rd International Conference on Electronic Information Engineering and Computer Science (EIECS)，第 863–871 页"
-                data-en="Paper: An Approach to Ensemble Simplified ResNet Models-Using Egyptian Hieroglyphs Data Set, 2023 3rd International Conference on Electronic Information Engineering and Computer Science (EIECS), pp. 863–871">
-            论文：An Approach to Ensemble Simplified ResNet Models-Using Egyptian Hieroglyphs Data Set，2023 3rd International Conference on Electronic Information Engineering and Computer Science (EIECS)，第 863–871 页
-          </span>
-          <br>
-          <a href="https://doi.org/10.1109/EIECS59936.2023.10435471" target="_blank" rel="noopener">
-            doi.org/10.1109/EIECS59936.2023.10435471 ↗
-          </a>
-        </div>
-      </div>
-
-    </div>
-  </div>
+<!-- greenhouse -->
+<section id="greenhouse" style="background: #2F4A3A; color: #F4F0E4; padding: 80px 32px">
+<div style="max-width: 1200px; margin: 0 auto">
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-end; justify-content: space-between; margin-bottom: 40px">
+<div>
+<div style="font-size: 13px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: #F2C6CF">III · The Palm House</div>
+<h2 style="font-family: 'Cormorant Garamond', serif; font-size: 52px; font-weight: 600; margin: 10px 0 10px; line-height: 1">Where I've worked</h2>
+<p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 19px; color: #C9D6C1">After Kew's Victorian glasshouse, where things grow under real conditions.</p>
+</div>
+<svg role="img" aria-label="Line drawing of the Palm House glasshouse at Kew" width="340" height="150" viewBox="0 0 320 140" fill="none" stroke="#C9D6C1" stroke-width="1.6">
+<path d="M10 132C10 96 36 80 110 80V70C110 56 119 50 130 50V40C130 20 190 20 190 40V50C201 50 210 56 210 70V80C284 80 310 96 310 132Z" fill="rgba(201,214,193,.10)" stroke-width="2.2"></path>
+<path d="M4 132H316" stroke-width="2.2"></path>
+<path d="M25 132C27 108 45 94 70 89M40 132C42 112 55 100 80 85M55 132V88M70 132V84M85 132V81M100 132V80"></path>
+<path d="M295 132C293 108 275 94 250 89M280 132C278 112 265 100 240 85M265 132V88M250 132V84M235 132V81M220 132V80"></path>
+<path d="M120 132V70M135 132V50M150 132V50M165 132V50M180 132V50M195 132V70"></path>
+<path d="M110 80H210M130 50H190M14 112C60 108 90 104 110 104M306 112C260 108 230 104 210 104M110 104H210"></path>
+<path d="M140 31C150 25 170 25 180 31M136 40H184"></path>
+<g stroke="#8FA98A" stroke-width="2"><path d="M160 132V64"></path><path d="M160 66c-10-10-24-10-30-4M160 66c10-10 24-10 30-4M160 70c-6-12-16-16-24-14M160 70c6-12 16-16 24-14"></path><path d="M60 132V108M60 110c-6-6-14-6-18-2M60 110c6-6 14-6 18-2M260 132V108M260 110c-6-6-14-6-18-2M260 110c6-6 14-6 18-2"></path></g>
+</svg>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 28px">
+<div style="border: 1.5px solid #8FA98A; border-radius: 16px; padding: 28px">
+<div style="font-size: 14px; color: #C9D6C1">Jun – Aug 2026</div>
+<h3 style="font-family: 'Cormorant Garamond', serif; font-size: 30px; margin: 6px 0 14px; font-weight: 700">AI Product Intern · Lenovo</h3>
+<ul style="margin: 0; padding-left: 20px; line-height: 1.6; display: flex; flex-direction: column; gap: 8px">
+<li>Manually audited <b>1,273</b> AI-classified user conversations against a three-tier rubric, catching cases the auto-evaluator marked as successful though user needs weren't met.</li>
+<li>Retested <b>200</b> real ITSM tickets against the chatbot's new image-understanding feature; presented 15 representative cases to my mentor.</li>
+<li>Designed an internal deck promoting the chatbot's features to employees.</li>
+</ul>
+</div>
+<div style="border: 1.5px solid #8FA98A; border-radius: 16px; padding: 28px">
+<div style="font-size: 14px; color: #C9D6C1">Jul – Sep 2023</div>
+<h3 style="font-family: 'Cormorant Garamond', serif; font-size: 30px; margin: 6px 0 14px; font-weight: 700">Research · IEEE EIECS 2023</h3>
+<p style="margin: 0 0 12px; line-height: 1.6">4th of 4 authors on <i>An Approach to Ensemble Simplified ResNet Models — Using Egyptian Hieroglyphs Data Set</i> (pp. 863–871). Supervised by Prof. Björn Schuller (Imperial College London).</p>
+<p style="margin: 0 0 16px; line-height: 1.6">Collected character images, built result charts and analysed evaluation metrics.</p>
+<a href="https://doi.org/10.1109/EIECS59936.2023.10435471" target="_blank" rel="noopener" style="color: #F2C6CF; font-weight: 700">Read the paper ↗</a>
+</div>
+</div>
+</div>
 </section>
 
-<!-- Projects -->
-<section id="projects">
-  <div class="section-inner">
-    <div class="reveal">
-      <div class="section-tag" data-zh="我的项目" data-en="My Projects">我的项目</div>
-      <h2 class="section-title" data-zh="精选作品" data-en="Featured Work">精选作品</h2>
-    </div>
-    <div class="projects-grid">
-
-      <!-- AI Quiz Generator -->
-      <div class="project-card reveal" style="transition-delay:0.05s">
-        <div class="project-top">
-          <div class="project-icon" style="background:rgba(140,106,74,0.12)">🧠</div>
-          <div class="project-links">
-            <a href="https://github.com/nosananolife-y/my-portfolio/tree/main/quiz" target="_blank" title="GitHub">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.38.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02 0 2.04.14 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
-            </a>
-            <a href="./quiz/index.html" target="_blank" title="Demo">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            </a>
-          </div>
-        </div>
-        <div class="project-name" data-zh="AI 智能出题助手" data-en="AI Quiz Generator">AI 智能出题助手</div>
-        <div class="project-desc"
-             data-zh="输入知识点或笔记，自动生成题目与答案解析，帮助学生高效备考。"
-             data-en="Enter a topic or notes, and get auto-generated quiz questions with answer explanations to help you study smarter.">
-          输入知识点或笔记，自动生成题目与答案解析，帮助学生高效备考。
-        </div>
-        <div class="project-tags">
-          <span class="project-tag">HTML/CSS</span>
-          <span class="project-tag">JavaScript</span>
-          <span class="project-tag">DeepSeek API</span>
-        </div>
-      </div>
-
-      <!-- Password Checker -->
-      <div class="project-card reveal" style="transition-delay:0.1s">
-        <div class="project-top">
-          <div class="project-icon" style="background:rgba(93,143,110,0.13)">🔐</div>
-          <div class="project-links">
-            <a href="https://github.com/nosananolife-y/my-portfolio/tree/main/password-checker" title="GitHub" target="_blank">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.38.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02 0 2.04.14 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
-            </a>
-            <a href="./password-checker/index.html" title="Demo" target="_blank">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            </a>
-          </div>
-        </div>
-        <div class="project-name" data-zh="密码强度检测工具" data-en="Password Strength Checker">密码强度检测工具</div>
-        <div class="project-desc"
-             data-zh="实时检测密码强度，显示规则通过情况，并附带随机密码生成器（可选字符集与长度）。"
-             data-en="Real-time password strength analysis with rule-based feedback and a configurable random password generator.">
-          实时检测密码强度，显示规则通过情况，并附带随机密码生成器（可选字符集与长度）。
-        </div>
-        <div class="project-tags">
-          <span class="project-tag">JavaScript</span>
-          <span class="project-tag">HTML/CSS</span>
-        </div>
-      </div>
-
-      <!-- Study Planner -->
-      <div class="project-card reveal" style="transition-delay:0.15s">
-        <div class="project-top">
-          <div class="project-icon" style="background:rgba(201,123,75,0.13)">📅</div>
-          <div class="project-links">
-            <a href="https://github.com/nosananolife-y/my-portfolio/tree/main/study-planner" target="_blank" title="GitHub">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.38.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02 0 2.04.14 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
-            </a>
-            <a href="./study-planner/index.html" target="_blank" title="Demo">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            </a>
-          </div>
-        </div>
-        <div class="project-name" data-zh="学习任务管理系统" data-en="Study Planner">学习任务管理系统</div>
-        <div class="project-desc"
-             data-zh="管理学习任务、分类与优先级，支持完成状态追踪；附带洋葱专注计时器（SVG 动画），数据本地持久化。"
-             data-en="Task management with categories, priorities and completion tracking, plus an onion-themed focus timer with SVG animation. Data persisted locally.">
-          管理学习任务、分类与优先级，支持完成状态追踪；附带洋葱专注计时器（SVG 动画），数据本地持久化。
-        </div>
-        <div class="project-tags">
-          <span class="project-tag">HTML/CSS</span>
-          <span class="project-tag">JavaScript</span>
-          <span class="project-tag">localStorage</span>
-        </div>
-      </div>
-
-      <!-- Payment Service -->
-      <div class="project-card reveal" style="transition-delay:0.2s">
-        <div class="project-top">
-          <div class="project-icon" style="background:rgba(140,106,74,0.12)">💳</div>
-          <div class="project-links"></div>
-        </div>
-        <div class="project-name" data-zh="支付服务模块（团队项目）" data-en="Payment Service (Team Project)">支付服务模块（团队项目）</div>
-        <div class="project-desc"
-             data-zh="大三课程小组项目（COMP5009），四人团队。我负责支付模块：实现 PaymentService 类（支付方式验证、费用计算、支付操作）和 Payment 类，并编写 JUnit 5 单元测试。"
-             data-en="Team project for COMP5009 (four people). I owned the payment module: implemented PaymentService (payment method validation, fee calculation, payment operations) and the Payment class, with JUnit 5 unit tests.">
-          大三课程小组项目（COMP5009），四人团队。我负责支付模块：实现 PaymentService 类（支付方式验证、费用计算、支付操作）和 Payment 类，并编写 JUnit 5 单元测试。
-        </div>
-        <div class="project-tags">
-          <span class="project-tag">Java</span>
-          <span class="project-tag">JUnit 5</span>
-        </div>
-      </div>
-
-      <!-- Drama School Database -->
-      <div class="project-card reveal" style="transition-delay:0.25s">
-        <div class="project-top">
-          <div class="project-icon" style="background:rgba(93,143,110,0.13)">🎭</div>
-          <div class="project-links">
-            <a href="https://github.com/nosananolife-y/drama-school-db" target="_blank" title="GitHub">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.38.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02 0 2.04.14 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
-            </a>
-          </div>
-        </div>
-        <div class="project-name" data-zh="戏剧学院数据库" data-en="Drama School Database">戏剧学院数据库</div>
-        <div class="project-desc"
-             data-zh="使用 PostgreSQL 设计包含 11 张表的关系型数据库，涵盖主键、外键和域约束，并实现多表复杂查询。"
-             data-en="Relational database design in PostgreSQL: 11 tables with primary keys, foreign keys, and domain constraints, plus complex multi-table queries.">
-          使用 PostgreSQL 设计包含 11 张表的关系型数据库，涵盖主键、外键和域约束，并实现多表复杂查询。
-        </div>
-        <div class="project-tags">
-          <span class="project-tag">PostgreSQL</span>
-          <span class="project-tag">SQL</span>
-        </div>
-      </div>
-
-      <!-- CozyTrip -->
-      <div class="project-card reveal" style="transition-delay:0.3s">
-        <div class="project-top">
-          <div class="project-icon" style="background:rgba(201,123,75,0.13)">🏨</div>
-          <div class="project-links"></div>
-        </div>
-        <div class="project-name" data-zh="CozyTrip 酒店预订原型" data-en="CozyTrip Hotel Booking Prototype">CozyTrip 酒店预订原型</div>
-        <div class="project-desc"
-             data-zh="COMP3280 HCI 课程中的五人团队项目，使用 Figma 制作酒店预订交互原型。我设计了机票选项页面和首页日历组件。"
-             data-en="Five-person team HCI project (COMP3280). Built a hotel booking interactive prototype in Figma; I designed the Ticket Options page and the homepage calendar component.">
-          COMP3280 HCI 课程中的五人团队项目，使用 Figma 制作酒店预订交互原型。我设计了机票选项页面和首页日历组件。
-        </div>
-        <div class="project-tags">
-          <span class="project-tag">Figma</span>
-          <span class="project-tag">HCI</span>
-        </div>
-      </div>
-
-      <!-- Smart Focus -->
-      <div class="project-card reveal" style="transition-delay:0.35s">
-        <div class="project-top">
-          <div class="project-icon" style="background:rgba(93,143,110,0.13)">📱</div>
-          <div class="project-links">
-            <span class="badge-wip" data-zh="进行中" data-en="In Progress">进行中</span>
-          </div>
-        </div>
-        <div class="project-name" data-zh="Smart Focus（进行中）" data-en="Smart Focus (In Progress)">Smart Focus（进行中）</div>
-        <div class="project-desc"
-             data-zh="大三小组项目（5 人）：检测并干预「刷屏成瘾」行为。"
-             data-en="Final-year group project (5 people): detecting and deterring doomscrolling behaviour.">
-          大三小组项目（5 人）：检测并干预「刷屏成瘾」行为。
-        </div>
-        <div class="project-tags">
-          <span class="project-tag">Group Project</span>
-        </div>
-      </div>
-
-    </div>
-  </div>
+<!-- potting shed -->
+<section id="shed" style="max-width: 1200px; margin: 0 auto; padding: 80px 32px; display: flex; flex-wrap: wrap; gap: 48px">
+<div style="flex: 1 1 320px; min-width: 0">
+<div style="font-size: 13px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: #A4566A">IV · The Potting Shed</div>
+<h2 style="font-family: 'Cormorant Garamond', serif; font-size: 52px; font-weight: 600; margin: 10px 0 0; color: #2F4A3A; line-height: 1">My tools</h2>
+</div>
+<div style="flex: 2 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<div><div style="font-weight: 700; margin-bottom: 10px">Well-worn</div><div style="display: flex; flex-wrap: wrap; gap: 10px">
+<span style="background: #2F4A3A; color: #FFFDF7; padding: 8px 16px; border-radius: 999px">Java</span><span style="background: #2F4A3A; color: #FFFDF7; padding: 8px 16px; border-radius: 999px">Python</span><span style="background: #2F4A3A; color: #FFFDF7; padding: 8px 16px; border-radius: 999px">JavaScript</span><span style="background: #2F4A3A; color: #FFFDF7; padding: 8px 16px; border-radius: 999px">SQL</span>
+</div></div>
+<div><div style="font-weight: 700; margin-bottom: 10px">Also in the shed</div><div style="display: flex; flex-wrap: wrap; gap: 10px">
+<span style="border: 1.5px solid #2F4A3A; padding: 7px 15px; border-radius: 999px">HTML/CSS</span><span style="border: 1.5px solid #2F4A3A; padding: 7px 15px; border-radius: 999px">Haskell</span><span style="border: 1.5px solid #2F4A3A; padding: 7px 15px; border-radius: 999px">JUnit</span><span style="border: 1.5px solid #2F4A3A; padding: 7px 15px; border-radius: 999px">PostgreSQL</span><span style="border: 1.5px solid #2F4A3A; padding: 7px 15px; border-radius: 999px">Git</span><span style="border: 1.5px solid #2F4A3A; padding: 7px 15px; border-radius: 999px">Figma</span><span style="border: 1.5px solid #2F4A3A; padding: 7px 15px; border-radius: 999px">DeepSeek API</span><span style="border: 1.5px solid #2F4A3A; padding: 7px 15px; border-radius: 999px">Claude API</span>
+</div></div>
+</div>
 </section>
 
-<!-- Contact -->
-<section id="contact">
-  <div class="contact-inner">
-    <div class="reveal">
-      <div class="section-tag" style="justify-content:center" data-zh="联系我" data-en="Get In Touch">联系我</div>
-      <h2 class="section-title" data-zh="一起构建点什么吧" data-en="Let's Build Something">一起构建点什么吧</h2>
-    </div>
-    <p class="contact-desc reveal" style="transition-delay:0.1s"
-       data-zh="我目前开放实习、校招和合作机会。无论是项目合作、技术交流还是简单的打招呼，都欢迎联系！"
-       data-en="I'm currently open to internship, graduate, and collaboration opportunities. Whether it's a project, a tech chat, or just saying hi — feel free to reach out!">
-      我目前开放实习、校招和合作机会。无论是项目合作、技术交流还是简单的打招呼，都欢迎联系！
-    </p>
-    <div class="contact-links reveal" style="transition-delay:0.2s">
-      <a href="https://github.com/nosananolife-y" class="contact-card" target="_blank">
-        <span class="icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.38.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02 0 2.04.14 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
-        </span>
-        <span data-zh="GitHub" data-en="GitHub">GitHub</span>
-      </a>
-      <div class="contact-card">
-        <span class="icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-        </span>
-        <span data-zh="zhangpu171@gmail.com" data-en="zhangpu171@gmail.com">zhangpu171@gmail.com</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Footer -->
-<footer>
-  <p data-zh="© 2026 张朴 · 没有 bug，只有 feature" data-en="© 2026 Zhang Pu · No bugs, only features">
-    © 2026 张朴 · 没有 bug，只有 feature
-  </p>
+<!-- gate / contact -->
+<footer id="gate" style="background: #3E5E48; color: #F4F0E4; padding: 72px 32px 40px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-end; justify-content: space-between">
+<div style="flex: 1 1 420px; min-width: 0">
+<div style="font-size: 13px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: #F2C6CF">V · The Elizabeth Gate</div>
+<h2 style="font-family: 'Cormorant Garamond', serif; font-size: 56px; font-weight: 600; margin: 10px 0 12px; line-height: 1">Leave a note at the gate.</h2>
+<p style="margin: 0 0 12px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 19px; color: #C9D6C1">After Kew's Elizabeth Gate, by Decimus Burton, the architect of the Palm House.</p>
+<p style="margin: 0; line-height: 1.6; max-width: 480px">Open to internships, graduate roles and collaboration — or just a hello.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 20px; align-items: flex-end">
+<svg role="img" aria-label="Line drawing of Kew's Elizabeth Gate: wrought-iron gates between stone piers topped with urns" width="300" height="190" viewBox="0 0 300 190">
+<g fill="#E9E2CF"><rect x="18" y="62" width="40" height="128"></rect><rect x="242" y="62" width="40" height="128"></rect><rect x="12" y="54" width="52" height="10" rx="2"></rect><rect x="236" y="54" width="52" height="10" rx="2"></rect>
+<path d="M28 54c0-8 6-12 10-14h0c-4-3-4-9 0-11 4 2 4 8 0 11 4 2 10 6 10 14Z"></path><path d="M252 54c0-8 6-12 10-14c-4-3-4-9 0-11 4 2 4 8 0 11 4 2 10 6 10 14Z"></path></g>
+<g fill="none" stroke="#A9BBA4" stroke-width="1.2"><rect x="24" y="74" width="28" height="104"></rect><rect x="248" y="74" width="28" height="104"></rect></g>
+<g fill="none" stroke="#F4F0E4" stroke-width="2">
+<path d="M58 84Q150 30 242 84"></path><path d="M58 96Q150 52 242 96"></path><path d="M58 186H242M58 140H242"></path><path d="M150 186V44"></path>
+<path d="M70 186V90M82 186V82M94 186V75M106 186V69M118 186V63M130 186V59M140 186V56M160 186V56M170 186V59M182 186V63M194 186V69M206 186V75M218 186V82M230 186V90"></path>
+<circle cx="150" cy="40" r="9"></circle><circle cx="150" cy="40" r="3.5"></circle>
+<path d="M150 112c-12-14-30-10-30 2s16 12 18 2M150 112c12-14 30-10 30 2s-16 12-18 2"></path>
+<path d="M88 162c8-10 22-6 20 4M212 162c-8-10-22-6-20 4"></path>
+</g>
+</svg>
+<div style="display: flex; flex-wrap: wrap; gap: 14px">
+<a href="mailto:zhangpu171@gmail.com" class="btn" style="background: #F4F0E4; color: #2F4A3A; text-decoration: none; font-weight: 700; padding: 16px 26px; border-radius: 999px">zhangpu171@gmail.com</a>
+<a href="https://github.com/nosananolife-y" target="_blank" rel="noopener" class="btn" style="border: 2px solid #F4F0E4; color: #F4F0E4; text-decoration: none; font-weight: 700; padding: 14px 24px; border-radius: 999px">GitHub ↗</a>
+</div>
+</div>
+</div>
+<div style="max-width: 1200px; margin: 56px auto 0; padding-top: 20px; border-top: 1px solid #8FA98A; font-size: 14px; color: #C9D6C1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px">
+<span>© 2026 Pu Zhang · No bugs, only wildflowers.</span><span>Built by hand in Canterbury</span>
+</div>
 </footer>
-
+</div>
 <script>
-  /* ── Typewriter ── */
-  const twPhrases = {
-    zh: ['CS Final Year @ University of Kent', '以人为本的 AI · 软件开发', '申请 2027 年入学硕士'],
-    en: ['CS Final Year @ University of Kent', 'Human-Centred AI · Software Dev', 'Applying for MSc 2027'],
-  };
-  let twLang = 'zh', twIdx = 0, twPos = 0, twDeleting = false, twTimer = null;
-  const twEl = document.getElementById('typewriter');
-
-  function typeStep() {
-    const phrase = twPhrases[twLang][twIdx];
-    if (!twDeleting) {
-      twPos++;
-      twEl.textContent = phrase.slice(0, twPos);
-      if (twPos === phrase.length) {
-        twDeleting = true;
-        twTimer = setTimeout(typeStep, 1500);
-        return;
-      }
-      twTimer = setTimeout(typeStep, 80);
-    } else {
-      twPos--;
-      twEl.textContent = phrase.slice(0, twPos);
-      if (twPos === 0) {
-        twDeleting = false;
-        twIdx = (twIdx + 1) % twPhrases[twLang].length;
-        twTimer = setTimeout(typeStep, 300);
-        return;
-      }
-      twTimer = setTimeout(typeStep, 40);
-    }
+(function () {
+  var cv = document.getElementById('cv');
+  var navBtn = document.getElementById('cvNavBtn');
+  var toggles = document.querySelectorAll('[data-cv-toggle]');
+  function setOpen(open) {
+    cv.hidden = !open;
+    toggles.forEach(function (b) { b.setAttribute('aria-expanded', String(open)); });
+    navBtn.textContent = open ? 'Close CV ✕' : 'My CV';
+    navBtn.style.background = open ? '#2F4A3A' : 'transparent';
+    navBtn.style.color = open ? '#FFFDF7' : '#2F4A3A';
+    if (open) cv.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
-  typeStep();
-
-  /* ── Language Toggle ── */
-  let currentLang = 'zh';
-
-  function setLang(lang) {
-    currentLang = lang;
-    twLang = lang;
-    twIdx = 0; twPos = 0; twDeleting = false;
-    clearTimeout(twTimer);
-    twEl.textContent = '';
-    typeStep();
-    document.documentElement.lang = lang === 'zh' ? 'zh' : 'en';
-
-    document.querySelectorAll('[data-zh][data-en]').forEach(el => {
-      const val = el.dataset[lang];
-      if (!val) return;
-      if (el.tagName === 'P' && el.closest('footer')) {
-        el.innerHTML = val;
-      } else {
-        el.textContent = val;
-      }
-    });
-
-    document.getElementById('btn-zh').classList.toggle('active', lang === 'zh');
-    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
-  }
-
-  /* ── Scroll Reveal ── */
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.classList.add('visible');
-        observer.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.05, rootMargin: '0px 0px -40px 0px' });
-
-  function initReveal() {
-    document.querySelectorAll('.reveal').forEach(el => {
-      const rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight) {
-        el.classList.remove('will-animate');
-        el.classList.add('visible');
-        observer.unobserve(el);
-      } else if (!el._observed) {
-        el._observed = true;
-        el.classList.add('will-animate');
-        observer.observe(el);
-      }
-    });
-  }
-
-  initReveal();
-  let _pollCount = 0;
-  const _poll = setInterval(() => {
-    initReveal();
-    if (++_pollCount >= 20) clearInterval(_poll);
-  }, 100);
-
-  /* ── Navbar shrink on scroll ── */
-  const nav = document.querySelector('nav');
-  window.addEventListener('scroll', () => {
-    nav.classList.toggle('scrolled', window.scrollY > 60);
-  });
+  toggles.forEach(function (b) { b.addEventListener('click', function () { setOpen(cv.hidden); }); });
+})();
 </script>
 </body>
 </html>
